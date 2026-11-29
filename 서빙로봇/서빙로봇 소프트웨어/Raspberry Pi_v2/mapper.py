@@ -86,8 +86,7 @@ class OccupancyMap:
         self.LOGODDS_MAX = 4.0
         self.L_OCC_THRESH = 0.40     # 이 값 초과면 장애물 (hit 1회로 바로 넘는 민감도 유지)
         self.L_FREE_THRESH = -0.30   # 이 값 미만이면 빈 공간
-        self.L_OAK_FLOOR = 2.0       # OAK 가 직접 확인한 장애물의 최소 log-odds (라이다 free 몇 번에 안 지워지게)
-        self.OBSTACLE_MEMORY_SEC = 5.0  # 장애물 메모리 보존 시간 (5초 동안 책상 상판을 라이다가 지우지 못하도록 보호)
+        self.OBSTACLE_MEMORY_SEC = 1.5  # 장애물 메모리 보존 시간 (오검출이 라이다 free 로 빠르게 지워지도록 1.5초로 단축)
 
         # [영구 승격 기준]
         # 이전 값(8회)은 실측상 사람이 0.2초만 서 있어도 통과했다. 원인은 두 가지였다.
@@ -96,6 +95,7 @@ class OccupancyMap:
         #  - 한 스캔 안에서 여러 광선이 같은 셀을 때려 스캔 1회에 +3 씩 오름
         # 아래 update_from_lidar 에서 두 중복을 모두 제거했고, 그 위에 기준을 세웠다.
         self.STATIC_PROMOTE_HIT_COUNT = 25  # 중복 제거 기준 약 25회 (5.5Hz 에서 약 4.5초)
+        self.STATIC_PROMOTE_LIDAR_MIN_HITS = 10  # 벽 승격은 LiDAR 직접 관측이 최소 이 횟수 이상일 때만 허용
         self.STATIC_PROMOTE_MIN_SEC = 3.0   # 관측 시작~최근 관측이 이 시간 이상 벌어져야 함
         # 사람으로 분류된 셀의 hit_count 상한. 장애물 메모리 유지에 필요한 최소값(2)의
         # 두 배로 두어, 회피는 정상 동작하되 승격 조건(hit > 25)에는 못 닿게 한다.
@@ -276,8 +276,12 @@ class OccupancyMap:
         oak_verified = (now - self.oak_seen_time[rows, cols]) <= self.OBSTACLE_MEMORY_SEC
         min_span = np.where(oak_verified, self.STATIC_PROMOTE_MIN_SEC, self.STATIC_PROMOTE_SIDE_MIN_SEC)
 
-        # 1) 영구 승격
+        # 1) 영구 승격 (벽 판정은 LiDAR 직접 관측 근거가 충분하고 YOLO 가구가 아닐 때만 허용)
+        lidar_hits = self.hit_src["lidar"][rows, cols]
+        yolo_hits = self.hit_src["yolo"][rows, cols]
         promote = ((hit > self.STATIC_PROMOTE_HIT_COUNT)
+                   & (lidar_hits >= self.STATIC_PROMOTE_LIDAR_MIN_HITS)
+                   & (lidar_hits >= yolo_hits)
                    & (total > 0) & ((hit / np.maximum(total, 1)) > 0.40)
                    & (observed_span >= min_span)
                    & (now >= self.no_promote_until[rows, cols]))
@@ -457,9 +461,7 @@ class OccupancyMap:
                 self._register_hit(end_row, end_col, now, weight)  # 카운트 + 관측 구간 시작 시각
                 self.hit_src["oak"][end_row, end_col] += 1
                 self.oak_seen_time[end_row, end_col] = now  # OAK 가 직접 본 셀 (검증 가능)
-                self.free_count[end_row, end_col] = 0       # 기존 free 카운트 리셋 (확실한 장애물 선언)
-                self.logodds[end_row, end_col] = max(self.logodds[end_row, end_col], self.L_OAK_FLOOR)
-                self.grid[end_row, end_col] = CELL_OBSTACLE # 즉시 장애물 부여
+                self._update_cell(end_row, end_col, now)
 
                 # [책상 상판 두께 팽창] 장애물 주변 3x3 반경도 함께 메모리 보호 등록
                 for dr in [-1, 0, 1]:
@@ -569,8 +571,6 @@ class OccupancyMap:
         self.oak_seen_time[r_hit, c_hit] = now
         self._register_hit_np(r_hit, c_hit, now)
         self.hit_src["depth"][r_hit, c_hit] += 1
-        self.free_count[r_hit, c_hit] = 0
-        self.grid[r_hit, c_hit] = CELL_OBSTACLE
         self._update_cells_np(r_hit, c_hit, now)
         return int(cells.size)
 
@@ -667,9 +667,6 @@ class OccupancyMap:
         self._register_hit_np(hr, hc, now, config.YOLO_MAP_HIT_WEIGHT)
         self.hit_src["yolo"][hr, hc] += 1
         self.oak_seen_time[hr, hc] = now          # 카메라 화각 안의 관측
-        self.free_count[hr, hc] = 0
-        self.logodds[hr, hc] = np.maximum(self.logodds[hr, hc], self.L_OAK_FLOOR)
-        self.grid[hr, hc] = CELL_OBSTACLE
         self._update_cells_np(hr, hc, now)
         return int(hit_flat.size)
 
@@ -697,7 +694,11 @@ class OccupancyMap:
         oak_verified = (now - self.oak_seen_time[row, col]) <= self.OBSTACLE_MEMORY_SEC
         min_span = (self.STATIC_PROMOTE_MIN_SEC if oak_verified
                     else self.STATIC_PROMOTE_SIDE_MIN_SEC)
+        lidar_hits = self.hit_src["lidar"][row, col]
+        yolo_hits = self.hit_src["yolo"][row, col]
         if (hit > self.STATIC_PROMOTE_HIT_COUNT
+                and lidar_hits >= self.STATIC_PROMOTE_LIDAR_MIN_HITS
+                and lidar_hits >= yolo_hits
                 and total > 0 and (hit / total) > 0.40
                 and observed_span >= min_span
                 and now >= self.no_promote_until[row, col]):
@@ -955,18 +956,18 @@ class OccupancyMap:
                 if st_w[i, cv2.CC_STAT_AREA] >= self.WALL_FRAGMENT_MIN_CELLS and longest < max_len_cells:
                     self.static_grid[lab_w == i] = CELL_OBSTACLE
 
-            # [카메라 전용 덩어리 재분류] 책상 상판/의자는 라이다 높이(다리 사이)로는 거의
-            # 안 보이고 뎁스 카메라로만 잡힌다. 큰 가구 군집이 벽과 이어지면 위 판정에서
-            # 통째로 벽이 되고 길이 보정(WALL_MIN_LENGTH_M)도 넘기므로, 주변 11x11 셀의
-            # hit 중 라이다 몫이 낮은 '벽' 셀은 가구로 보고 장애물로 되돌린다.
-            # 외곽 미탐색 마진(is_outer)은 진짜 벽일 가능성이 높아 제외한다.
+            # [카메라 전용 & YOLO 가구 재분류] 책상 상판/의자는 라이다 높이(다리 사이)로는 거의
+            # 안 보이고 뎁스 카메라로만 잡힌다. 뒤편에 미탐색 영역(is_outer)이 있어도 진짜 벽이면
+            # 라이다가 반드시 보므로, 라이다 몫이 낮은 셀과 YOLO 가구 셀은 장애물로 되돌린다.
             k = self.CAMERA_ONLY_WINDOW_CELLS
             src_tot = sum(self.hit_src.values()).astype(np.float32)
             lidar_sum = cv2.boxFilter(self.hit_src["lidar"].astype(np.float32), -1, (k, k), normalize=False)
             total_sum = cv2.boxFilter(src_tot, -1, (k, k), normalize=False)
             lidar_ratio = lidar_sum / np.maximum(total_sum, 1.0)
-            camera_only = (self.static_grid == CELL_WALL) & (lidar_ratio < self.CAMERA_ONLY_MAX_LIDAR_RATIO) & (~is_outer)
-            self.static_grid[camera_only] = CELL_OBSTACLE
+            has_src = total_sum > 0
+            camera_only = (self.static_grid == CELL_WALL) & has_src & (lidar_ratio < self.CAMERA_ONLY_MAX_LIDAR_RATIO)
+            yolo_furniture = (self.static_grid == CELL_WALL) & (self.hit_src["yolo"] > self.hit_src["lidar"])
+            self.static_grid[camera_only | yolo_furniture] = CELL_OBSTACLE
         except Exception:
             self.static_grid[valid_hits] = CELL_WALL
 
