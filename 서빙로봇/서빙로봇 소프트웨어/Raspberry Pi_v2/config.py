@@ -8,7 +8,7 @@ OAK-D-Lite + LiDAR 융합
 OAK_DEPTH_MIN_MM = 200  # 유효 깊이 최솟값 (mm)
 OAK_DEPTH_MAX_MM = 5000  # 유효 깊이 최댓값 (mm)
 OAK_CONFIDENCE_THRESH = 200  # StereoDepth 신뢰도 임계값 (0-255)
-OAK_FPS = 30
+OAK_FPS = 15
 OAK_RESOLUTION = "400p"  # 400p / 720p
 
 # 벽/평면 필터 파라미터
@@ -17,7 +17,7 @@ OAK_EDGE_MARGIN = 0.15  # 화면 가장자리 15% 는 신뢰도 낮음
 OAK_DEPTH_STD_THRESH = 80  # 표준편차(mm) 초과 시 노이즈 픽셀
 
 # ─── LiDAR 설정 ────────────────────────────────────────────────────
-LIDAR_PORT = "COM7"  # 시리얼 포트
+LIDAR_PORT = "COM6"  # 시리얼 포트
 LIDAR_BAUDRATE = 115200
 LIDAR_MIN_RANGE_M = 0.15  # 유효 거리 최솟값 (m)
 LIDAR_MAX_RANGE_M = 12.0  # 유효 거리 최댓값 (m)
@@ -61,6 +61,19 @@ OAK_VFOV_DEG = 58.0
 # ─── 뎁스 → 2D 맵 투영 (mapper.update_from_depth) ───────────────────
 # 카메라는 수평(pitch 0)으로 장착되었다고 가정. 실측 후 값을 수정할 것.
 OAK_HEIGHT_FROM_FLOOR_M = 1.10  # 카메라 렌즈의 바닥 기준 높이 (m)  ※ 가정값, 실측 필요
+# 카메라가 아래로 기울어진 각도 (도, 아래로 + / 수평 0 / 위로 기울면 -).
+# 2026-10-16 calibrate_oak_floor.py 결과에서 바닥(높이 약 1.09m)과 책상 윗면(카메라 아래 0.41m)이 둘 다
+# 약 -4.3도로 일관되게 나와 위로 약 4도 기울어진 것으로 추정 (프레임 14개 이상, 확정값 아님: 다시 측정 권장)
+OAK_PITCH_DEG = -4.3
+# 카메라 기반 맵 반영(뎁스/OAK 장애물)을 초당 최대 몇 번 할지.
+# 저장 기준(hit 5회 이상 등)은 메인 루프가 2~5FPS 일 때를 기준으로 정해진 "관측 횟수"라서,
+# 프레임이 15FPS 로 다 반영되면 0.3초만 스친 사람/노이즈도 영구 벽으로 저장된다(2026-10-16 실측).
+MAP_CAMERA_MAX_HZ = 3.0
+# 맵에 반영하는 카메라(뎁스/OAK 장애물) 최대 거리. 스테레오 오차가 거리^2 로 커져 먼 바닥이 벽이 되는 것을 막는다.
+DEPTH_MAP_MAX_M = 3.5
+# 최소 장애물 높이를 거리에 비례해 올리는 기울기 (m/m). 최소 높이 = DEPTH_OBS_MIN_H_M + 이 값 * 거리
+DEPTH_OBS_MIN_H_SLOPE = 0.04
+OAK_OBSTACLE_HEIGHT_FILTER = True  # OAK 장애물 추출(oak_processor)에서도 바닥/천장 높이 범위 밖 픽셀을 제외
 DEPTH_OBS_MIN_H_M = 0.10  # 이 높이 미만 점은 바닥으로 간주해 제외 (m)
 DEPTH_OBS_MAX_H_M = 0.95  # 이 높이 초과 점은 천장/상부로 간주해 제외 (m)
 DEPTH_ROW_STEP = 4  # 뎁스 이미지 행 샘플링 간격 (연산량 절감)
@@ -70,6 +83,14 @@ DEPTH_FREE_RAY_COL_STEP = 8  # free 레이캐스팅을 수행할 열 간격
 DEPTH_RAYCAST_FREE = True  # 가장 가까운 점까지 free 처리 여부
 
 # ─── YOLO 가구 → 2D 맵 투영 (mapper.update_from_yolo) ───────────────
+# 사용할 YOLO 모델 파일 (Raspberry Pi_v2 폴더 안). 큰 모델일수록 정확하지만 느리다: n < s < m
+# 만든 방법: python test.py yolo11m  (ultralytics 로 .pt 를 받아 .onnx 로 변환)
+YOLO_MODEL = "yolo11n.onnx"
+YOLO_ENABLED = True  # False 면 YOLO 스레드를 띄우지 않음 (CPU 부하 비교 테스트용)
+# YOLO 를 초당 최대 몇 번 돌릴지. ONNX Runtime 은 도는 동안 CPU 코어를 거의 다 쓰므로
+# 쉬지 않고 돌리면 메인 루프와 라이다 프로세스가 CPU 를 못 받는다. 맵에는 정적 가구만 반영하므로 낮게 둔다.
+YOLO_MAX_HZ = 2.0
+YOLO_ORT_THREADS = 2  # ONNX Runtime 이 YOLO 추론에 쓸 CPU 스레드 수 (0 이면 기본값 = 코어 전부)
 # COCO 클래스 id: 56=chair, 57=couch, 60=dining table
 YOLO_MAP_CLASS_IDS = (56, 57, 60)
 YOLO_MAP_MIN_CONF = 0.35  # 이 신뢰도 미만 감지는 맵에 반영하지 않음
@@ -106,9 +127,12 @@ OBS_BOX_MAX_DIST_M = ZONE_WARNING_M  # 맵에 Obs 장애물 박스를 표시할 
 
 # 로봇 폭 (충돌 여유 계산용, m)
 ROBOT_WIDTH_M = 0.5
+# 로봇이 서 있는/지나간 자리(반폭 ROBOT_WIDTH_M/2 이내)를 매 프레임 '확실한 바닥'으로 확정
+ROBOT_FOOTPRINT_FREE = True
 
 # ─── 출력 / 디버그 ─────────────────────────────────────────────────
 DEBUG_VISUALIZE = True  # OpenCV 시각화 창 표시
 DEBUG_PRINT_STATS = True  # 콘솔 통계 출력
+DEBUG_PROFILE = True  # 메인 루프 단계별 소요 시간(ms)을 30프레임마다 콘솔에 출력
 TARGET_FPS = 15  # 처리 목표 FPS
 Test_message = "서빙로봇 장애물 회피 시스템 - OAK-D-lite + LiDAR 융합"

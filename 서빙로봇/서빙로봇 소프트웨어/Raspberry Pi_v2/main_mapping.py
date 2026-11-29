@@ -27,6 +27,7 @@ from map_visualizer import MapVisualizer
 from lidar_processor import LidarProcessor, LidarScan
 from oak_processor import OakProcessor, OakFrame, OakObstacle
 from object_classifier import ObjectClassifier, ObjectType, ClassifiedObject
+from oak_worker import OakYoloWorker
 from voice_manager import VoiceManager
 
 
@@ -73,12 +74,28 @@ def main(use_mock: bool = False, visualize: bool = True):
                 # 3초 쿨다운 자동 재연결에 복구를 맡긴다 (USB 열거 지연 등 일시적 상황 대응).
                 print(f"[System] OAK-D-Lite Init Failed: {e} -> LiDAR Single Mode (auto-reconnect in background)")
 
+    # OAK 수신과 YOLO 추론은 백그라운드 스레드에서 돈다 (메인 루프가 YOLO 를 기다리며 멈추지 않도록).
+    # 초기 연결에 실패했어도 get_frame() 내부 자동 재연결에 맡기고 스레드는 그대로 띄운다.
+    oak_worker: Optional[OakYoloWorker] = None
+    if oak_proc is not None:
+        oak_worker = OakYoloWorker(
+            oak_proc, classifier.yolo,
+            pose_fn=lambda: (recommender.robot_x, recommender.robot_y, recommender.robot_heading_deg),
+        )
+        oak_worker.start()
+    last_frame_seq = 0   # 맵에 반영한 마지막 OAK 프레임 번호 (같은 프레임 중복 반영 방지)
+    last_cam_map_t = 0.0 # 카메라 프레임을 맵에 마지막으로 반영한 시각 (MAP_CAMERA_MAX_HZ 제한용)
+    cam_map_interval = 1.0 / config.MAP_CAMERA_MAX_HZ if config.MAP_CAMERA_MAX_HZ > 0 else 0.0
+    last_yolo_seq = 0    # 맵에 반영한 마지막 YOLO 결과 번호
+    preview_frame = None # 카메라 창에 띄울 최신 프레임 (새 프레임이 없는 루프에서도 유지)
+    preview_dets: list = []
+
     # ── 2. UI 및 상태 변수 초기화 ────────────────────────────────────
     win_name = "Serving Robot Control Dashboard (1280x960)"
     if visualize:
         cv2.namedWindow(win_name, cv2.WINDOW_AUTOSIZE)
-    # 카메라 + YOLO 박스 미리보기 창 ('c' 키로 켜고 끔). YOLO 가 책상/의자를 실제로 잡는지 확인용.
-    cam_win_name = "Camera + YOLO (c: on/off)"
+    # OAK-D-Lite RGB 컬러 카메라 + YOLO 미리보기 창 ('c': 켜고 끔)
+    cam_win_name = "OAK-D-Lite RGB Camera (c: on/off)"
     show_camera = True
 
     input_target_x_str = "2.00"
@@ -236,13 +253,32 @@ def main(use_mock: bool = False, visualize: bool = True):
     fps_timer = time.time()
     fps_display = 0.0
 
+    # [단계별 소요 시간 측정] config.DEBUG_PROFILE 이 True 면 30프레임마다 단계별 평균(ms)을 출력
+    prof_acc: dict = {}
+    prof_n = 0
+    # 라이다 스캔이 메인에 도착했을 때 얼마나 오래된 데이터인지 (스캔 완성 -> 메인 사용)
+    lidar_age_sum, lidar_age_n, last_scan_ts = 0.0, 0, None
+
+    def _mark(name, t_prev):
+        t_now = time.perf_counter()
+        prof_acc[name] = prof_acc.get(name, 0.0) + (t_now - t_prev)
+        return t_now
+
     try:
         while True:
             t0 = time.time()
+            tp = time.perf_counter()
 
             # 센서 데이터 수집
             lidar_scan = lidar_proc.get_scan()
-            oak_frame = None
+            if lidar_scan is not None and lidar_scan.timestamp != last_scan_ts:
+                last_scan_ts = lidar_scan.timestamp
+                lidar_age_sum += time.time() - lidar_scan.timestamp
+                lidar_age_n += 1
+            tp = _mark("lidar_get", tp)
+            oak_frame = None        # 이번 루프에 새로 들어온 OAK 프레임 (맵 반영 대상, 없으면 None)
+            oak_frame_pose = None   # 그 프레임을 받은 순간의 로봇 자세
+            yolo_new = None         # 이번 루프에 새로 나온 YOLO 결과 (YoloResult, 없으면 None)
 
             if use_mock:
                 t_now = time.time()
@@ -255,30 +291,64 @@ def main(use_mock: bool = False, visualize: bool = True):
                     obstacles=[],
                     timestamp=t_now
                 )
-            else:
-                if oak_proc:
-                    oak_frame = oak_proc.get_frame()
+                preview_frame = oak_frame
+            elif oak_worker is not None:
+                # 백그라운드 스레드가 보관한 최신 결과만 가져간다 (기다리지 않음)
+                fr = oak_worker.get_frame()
+                if fr is not None:
+                    preview_frame = fr.frame
+                    if fr.seq != last_frame_seq:
+                        last_frame_seq = fr.seq
+                        # 카메라 프레임은 MAP_CAMERA_MAX_HZ 로 솎아서 맵에 반영한다 (관측 횟수 부풀림 방지)
+                        if time.time() - last_cam_map_t >= cam_map_interval:
+                            last_cam_map_t = time.time()
+                            oak_frame, oak_frame_pose = fr.frame, fr.pose
+                yr = oak_worker.get_detections()
+                if yr is not None:
+                    preview_dets = yr.detections
+                    if yr.seq != last_yolo_seq:
+                        last_yolo_seq = yr.seq
+                        yolo_new = yr
+            tp = _mark("oak_get", tp)
 
-            # 점유 맵 업데이트 (사전 저장 맵 베이스 위에 실시간 센서 데이터 융합)
-            yolo_fresh = False  # 이번 프레임에 YOLO 가 새로 돌았는지 (오래된 박스 재사용 방지)
+            # 분류 (라이다 클러스터 + YOLO 융합). 실제 기기에서는 YOLO 를 스레드가 이미 돌렸으므로
+            # 그 결과를 넘겨 여기서는 추론하지 않는다. mock 모드만 여기서 직접 YOLO 를 돌린다.
+            mock_yolo_fresh = False
             if frame_count % 3 == 0:
-                classified_objects = classifier.classify(lidar_scan, oak_frame)
-                yolo_fresh = True
+                if oak_worker is not None:
+                    classified_objects = classifier.classify(lidar_scan, preview_frame, yolo_results=preview_dets)
+                else:
+                    classified_objects = classifier.classify(lidar_scan, oak_frame)
+                    preview_dets = classifier.last_yolo_detections
+                    mock_yolo_fresh = True
+            tp = _mark("classify", tp)
 
             occ_map.prepare_frame()
+            tp = _mark("prepare_frame", tp)
             # 센서 데이터를 찍기 전에 로봇의 현재 오도메트리 자세를 맵에 반영
-            occ_map.set_robot_pose(
-                recommender.robot_x,
-                recommender.robot_y,
-                recommender.robot_heading_deg,
-            )
+            current_pose = (recommender.robot_x, recommender.robot_y, recommender.robot_heading_deg)
+            occ_map.set_robot_pose(*current_pose)
             if lidar_scan is not None:
                 occ_map.update_from_lidar(lidar_scan)
-            if oak_frame:
+            tp = _mark("map_lidar", tp)
+            if oak_frame is not None:
+                # 스레드에서 받은 프레임은 받은 순간의 자세로 찍는다 (그 사이 로봇이 움직였을 수 있음)
+                if oak_frame_pose is not None:
+                    occ_map.set_robot_pose(*oak_frame_pose)
                 occ_map.update_from_oak(oak_frame)
+                tp = _mark("map_oak", tp)
                 occ_map.update_from_depth(oak_frame.depth_map)
-                if yolo_fresh:
-                    occ_map.update_from_yolo(classifier.last_yolo_detections, oak_frame.depth_map)
+                tp = _mark("map_depth", tp)
+                if mock_yolo_fresh:
+                    occ_map.update_from_yolo(preview_dets, oak_frame.depth_map)
+            if yolo_new is not None:
+                # YOLO 결과는 그 박스를 낸 프레임의 뎁스와 자세로 찍는다
+                occ_map.set_robot_pose(*yolo_new.pose)
+                occ_map.update_from_yolo(yolo_new.detections, yolo_new.depth_map)
+            occ_map.set_robot_pose(*current_pose)  # 이후 처리(분류 결과 반영, 경로 추천)는 현재 자세 기준
+            if config.ROBOT_FOOTPRINT_FREE:
+                occ_map.mark_robot_footprint()  # 로봇이 서 있는/지나간 자리는 확실한 바닥
+            tp = _mark("map_yolo", tp)
             if classified_objects:
                 _update_map_from_classified(occ_map, classified_objects)
 
@@ -287,6 +357,7 @@ def main(use_mock: bool = False, visualize: bool = True):
 
             # 경로 추천 및 로봇 이동 시뮬레이션
             recommendation = recommender.recommend()
+            tp = _mark("recommend", tp)
 
             # [음성 안내] 장애물 회피 상태 진입 감지
             if recommender.avoid_state in ("AVOID_BRAKE", "AVOID_TURN_90"):
@@ -334,11 +405,15 @@ def main(use_mock: bool = False, visualize: bool = True):
                     is_emergency=is_emergency,
                     status_msg=status_msg,
                 )
+                tp = _mark("render", tp)
 
                 cv2.imshow(win_name, dashboard_img)
-                if show_camera and oak_frame is not None and oak_frame.rgb_frame is not None:
-                    cv2.imshow(cam_win_name, _draw_camera_preview(
-                        oak_frame.rgb_frame, classifier.last_yolo_detections, classifier.yolo.is_available))
+                if show_camera and preview_frame is not None and preview_frame.rgb_frame is not None:
+                    preview_img = _draw_camera_preview(
+                        preview_frame.rgb_frame, preview_dets, classifier.yolo.is_available
+                    )
+                    if preview_img is not None:
+                        cv2.imshow(cam_win_name, preview_img)
 
                 # ── 6. UI 종료 버튼 클릭, 창 닫기(X), 키보드 초고속 반응성 처리 ─────────────────
                 if is_exit_requested:
@@ -346,7 +421,10 @@ def main(use_mock: bool = False, visualize: bool = True):
                     break
 
                 # 텍스트 입력 중일 때는 1ms 초고속 반응, 평상시에는 프레임 레이트 유지
-                wait_ms = 1 if active_input is not None else max(1, int(target_dt * 1000))
+                # 목표 주기(target_dt)에서 이번 프레임에 이미 쓴 시간을 뺀 만큼만 기다린다
+                # (예전에는 작업 시간과 무관하게 매 프레임 66ms 를 통째로 기다려 FPS 를 깎아먹었다)
+                remain_ms = int((target_dt - (time.time() - t0)) * 1000)
+                wait_ms = 1 if active_input is not None else max(1, remain_ms)
                 key = cv2.waitKey(wait_ms) & 0xFF
 
                 # waitKey 호출 이후 OpenCV Window 닫기(X 버튼 클릭) 감지
@@ -396,6 +474,22 @@ def main(use_mock: bool = False, visualize: bool = True):
                             except cv2.error:
                                 pass
 
+            tp = _mark("imshow+waitKey+etc", tp)
+            if getattr(config, "DEBUG_PROFILE", False):
+                prof_n += 1
+                if prof_n >= 30:
+                    total = sum(prof_acc.values())
+                    parts = sorted(prof_acc.items(), key=lambda kv: -kv[1])
+                    print(f"[PROFILE] 1프레임 평균 {total / prof_n * 1000:.0f}ms | " +
+                          " | ".join(f"{k} {v / prof_n * 1000:.0f}" for k, v in parts))
+                    if lidar_age_n:
+                        # 30프레임 동안 새로 받은 스캔 수 / 그 스캔들이 도착했을 때의 평균 나이
+                        print(f"[PROFILE] 라이다: 새 스캔 {lidar_age_n}개 / {total:.1f}초, "
+                              f"도착 시 평균 {lidar_age_sum / lidar_age_n * 1000:.0f}ms 지난 데이터")
+                    lidar_age_sum, lidar_age_n = 0.0, 0
+                    prof_acc.clear()
+                    prof_n = 0
+
             # FPS 측정
             frame_count += 1
             if frame_count % 15 == 0:
@@ -438,6 +532,12 @@ def main(use_mock: bool = False, visualize: bool = True):
             pass
 
         # ── [종료 3순위] OAK 카메라 프로세스 종료 ──
+        # 백그라운드 OAK/YOLO 스레드를 먼저 멈춘다 (닫힌 디바이스를 스레드가 계속 읽지 않도록)
+        try:
+            if 'oak_worker' in locals() and oak_worker:
+                oak_worker.stop()
+        except Exception:
+            pass
         try:
             if 'oak_proc' in locals() and oak_proc:
                 print("[System] [3순위] OAK 프로세스 종료 중...")
@@ -464,28 +564,44 @@ def main(use_mock: bool = False, visualize: bool = True):
         os._exit(0)
 
 
-def _draw_camera_preview(rgb_frame, detections, yolo_available: bool = True):
+def _draw_camera_preview(rgb_frame: np.ndarray, detections, yolo_available: bool = True):
     """
-    카메라 화면에 YOLO 감지 박스를 그린 복사본을 반환한다.
-    - 초록: 맵에 반영되는 가구(config.YOLO_MAP_CLASS_IDS) 중 신뢰도 기준 이상
-    - 주황: 맵 대상 가구지만 신뢰도 부족 (맵에는 반영 안 됨)
-    - 회색: 그 외 클래스 (사람 포함)
+    OAK-D-Lite 실물 RGB 컬러 카메라 화면에 YOLO 감지 박스를 그린 복사본을 반환한다.
+    - 초록: 맵에 반영되는 가구(테이블/의자/소파 등) 중 신뢰도 기준 이상
+    - 주황: 맵 대상 가구지만 신뢰도 부족
+    - 회색: 그 외 클래스 (사람 등)
     """
+    if rgb_frame is None:
+        return None
+
     img = rgb_frame.copy()
     h, w = img.shape[:2]
+
+    # 1. YOLO 감지 박스 그리기
     for det in detections or []:
         x1, y1, x2, y2 = det["bbox_norm"]
         p1, p2 = (int(x1 * w), int(y1 * h)), (int(x2 * w), int(y2 * h))
         cid, conf = det.get("class_id"), det.get("confidence", 0.0)
         if cid in config.YOLO_MAP_CLASS_IDS:
-            color = (0, 200, 0) if conf >= config.YOLO_MAP_MIN_CONF else (0, 140, 255)
+            color = (0, 220, 0) if conf >= config.YOLO_MAP_MIN_CONF else (0, 140, 255)
         else:
-            color = (150, 150, 150)
+            color = (180, 180, 180)
         cv2.rectangle(img, p1, p2, color, 2)
-        cv2.putText(img, f"{det.get('label', '?')}#{cid} {conf:.2f}", (p1[0], max(12, p1[1] - 4)),
+        cv2.putText(img, f"{det.get('label', '?')}#{cid} {conf:.2f}", (p1[0], max(16, p1[1] - 5)),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 1, cv2.LINE_AA)
-    status = f"YOLO boxes: {len(detections or [])}" if yolo_available else "YOLO OFF (geometry only)"
-    cv2.putText(img, status, (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2, cv2.LINE_AA)
+
+    # 2. 상단 헤더 오버레이 (RGB 카메라 및 YOLO 객체 수 정보)
+    overlay = img.copy()
+    cv2.rectangle(overlay, (0, 0), (w, 28), (15, 18, 24), -1)
+    img = cv2.addWeighted(overlay, 0.65, img, 0.35, 0)
+
+    cv2.putText(img, "[OAK-D-Lite RGB Camera (Color)]", (8, 19),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 230, 100), 1, cv2.LINE_AA)
+    box_cnt = len(detections or [])
+    yolo_text = f"YOLO: {box_cnt} objs" if yolo_available else "YOLO OFF"
+    cv2.putText(img, yolo_text, (max(8, w - 140), 19),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (230, 235, 245), 1, cv2.LINE_AA)
+
     return img
 
 

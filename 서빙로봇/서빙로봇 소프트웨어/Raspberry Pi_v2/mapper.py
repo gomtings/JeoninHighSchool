@@ -76,6 +76,10 @@ class OccupancyMap:
         # 영구 승격/사람 차단/메모리 보호는 기존 hit_count 로직을 그대로 쓰고,
         # 이 값은 _update_cell 의 장애물/빈공간 판정에만 사용한다.
         self.logodds = np.zeros_like(self.grid, dtype=np.float32)
+        # [진단] 센서별 hit 누적 (hit_count 와 달리 가중치 없이 "관측 횟수"만 센다).
+        # 어느 센서가 장애물/벽 셀을 만들었는지 사후에 가려내기 위한 것이며 맵 판정에는 쓰이지 않는다.
+        self.SOURCES = ("lidar", "depth", "oak", "yolo")
+        self.hit_src = {k: np.zeros(self.grid.shape, dtype=np.int32) for k in self.SOURCES}
         self.L_HIT = 0.85            # 장애물 관측 1회의 증가량 (확률 약 0.70 에 해당)
         self.L_FREE = -0.40          # 빈 공간 관측 1회의 변화량 (확률 약 0.40 에 해당)
         self.LOGODDS_MIN = -4.0
@@ -100,6 +104,9 @@ class OccupancyMap:
         # [벽/장애물 구분] 저장 시 벽으로 분류된 덩어리의 긴 변이 이 길이 미만이면 장애물로 본다
         self.WALL_MIN_LENGTH_M = 2.0
         self.WALL_FRAGMENT_MIN_CELLS = 8
+        # [카메라 전용 덩어리] 벽 셀 주변 윈도우(셀) 안에서 라이다 hit 몫이 이 값 미만이면 가구로 본다
+        self.CAMERA_ONLY_WINDOW_CELLS = 11
+        self.CAMERA_ONLY_MAX_LIDAR_RATIO = 0.15
 
         # [승격 자격] 분류기가 검증할 수 있는 방위에서 본 관측인가
         # 위 PERSON_HIT_CAP 은 block_promotion() 이 불려야 걸리고, 그건 분류기가
@@ -176,6 +183,124 @@ class OccupancyMap:
             self.free_count[row, col] += 1
         self.logodds[row, col] = max(self.logodds[row, col] + self.L_FREE, self.LOGODDS_MIN)
 
+    # ── numpy 일괄 처리 도우미 (rows/cols 는 중복 없는 셀 목록이어야 한다) ──────────
+    def _in_bounds_np(self, rows: np.ndarray, cols: np.ndarray) -> np.ndarray:
+        return (rows >= 0) & (rows < self.height_cells) & (cols >= 0) & (cols < self.width_cells)
+
+    def mark_robot_footprint(self, radius_m: float = None) -> int:
+        """
+        로봇 몸체가 실제로 놓여 있는 자리(현재 로봇 셀 주변 radius_m)를 "확실한 바닥"으로 확정한다.
+        로봇이 그 위에 서 있거나 지나갔으니 거기에 장애물이 있을 수 없다. 센서가 그 자리에 남긴
+        장애물 기록(로봇 몸체 반사, 카메라가 본 자기 몸체, 사람/노이즈 hit)을 지우고,
+        이후 장애물 메모리/영구 승격에 걸리지 않도록 관련 시각도 초기화한다.
+        오도메트리 오차를 감안해 로봇 반폭(ROBOT_WIDTH_M / 2)까지만 처리한다. 처리한 셀 수를 반환.
+        """
+        r_m = radius_m if radius_m is not None else config.ROBOT_WIDTH_M / 2.0
+        rc = int(math.ceil(r_m / self.resolution))
+        r0, r1 = max(0, self.robot_row - rc), min(self.height_cells, self.robot_row + rc + 1)
+        c0, c1 = max(0, self.robot_col - rc), min(self.width_cells, self.robot_col + rc + 1)
+        if r0 >= r1 or c0 >= c1:
+            return 0
+        yy, xx = np.ogrid[r0:r1, c0:c1]
+        mask = (yy - self.robot_row) ** 2 + (xx - self.robot_col) ** 2 <= rc ** 2
+        win = (slice(r0, r1), slice(c0, c1))
+        self.hit_count[win][mask] = 0
+        self.free_count[win][mask] = np.maximum(self.free_count[win][mask], 5)  # 저장 시 빈 공간 조건(free>=3)을 넘김
+        self.logodds[win][mask] = self.LOGODDS_MIN
+        self.last_hit_time[win][mask] = 0.0
+        self.first_hit_time[win][mask] = 0.0
+        self.oak_seen_time[win][mask] = 0.0
+        self.grid[win][mask] = CELL_FREE
+        self.static_grid[win][mask] = CELL_FREE
+        return int(mask.sum())
+
+    def _flat_in_bounds(self, rows: np.ndarray, cols: np.ndarray) -> np.ndarray:
+        """맵 범위 안의 셀만 골라 평탄화 인덱스(row * width + col)로 반환"""
+        m = self._in_bounds_np(rows, cols)
+        return rows[m] * self.width_cells + cols[m]
+
+    @staticmethod
+    def _ray_cells_np(r0: int, c0: int, r1: np.ndarray, c1: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """
+        (r0, c0) 에서 각 (r1[i], c1[i]) 까지의 직선이 지나는 셀을 한 번에 계산한다 (끝점 제외).
+        _bresenham(r0, c0, r1, c1)[:-1] 과 칸 단위로 완전히 같은 결과를 낸다
+        (주축으로 k 칸 갈 때 부축 오프셋 = (2*k*minor + major - 1) // (2*major)).
+        """
+        r1 = np.asarray(r1, dtype=np.int64)
+        c1 = np.asarray(c1, dtype=np.int64)
+        dr = np.abs(r1 - r0)
+        dc = np.abs(c1 - c0)
+        n = np.maximum(dr, dc)                      # 직선별 셀 수 (끝점 제외)
+        if n.sum() == 0:
+            empty = np.empty(0, dtype=np.int64)
+            return empty, empty
+        ray = np.repeat(np.arange(n.size), n)       # 각 셀이 속한 직선 번호
+        k = np.arange(ray.size) - np.repeat(np.cumsum(n) - n, n)  # 직선 안에서의 칸 번호
+        dr_k, dc_k, n_k = dr[ray], dc[ray], n[ray]
+        r_major = dr_k >= dc_k
+        minor = np.where(r_major, dc_k, dr_k)
+        m = (2 * k * minor + n_k - 1) // (2 * n_k)  # 부축 오프셋
+        sr = np.where(r1 > r0, 1, -1)[ray]
+        sc = np.where(c1 > c0, 1, -1)[ray]
+        rows = r0 + sr * np.where(r_major, k, m)
+        cols = c0 + sc * np.where(r_major, m, k)
+        return rows, cols
+
+    def _register_free_np(self, rows: np.ndarray, cols: np.ndarray):
+        """_register_free 의 일괄 버전"""
+        if rows.size == 0:
+            return
+        inc = (self.hit_count[rows, cols] < 3) | ((self._free_tick & 3) == 0)
+        self.free_count[rows[inc], cols[inc]] += 1
+        self.logodds[rows, cols] = np.maximum(self.logodds[rows, cols] + self.L_FREE, self.LOGODDS_MIN)
+
+    def _register_hit_np(self, rows: np.ndarray, cols: np.ndarray, now: float, weight: int = 1):
+        """_register_hit 의 일괄 버전"""
+        if rows.size == 0:
+            return
+        prev = self.last_hit_time[rows, cols]
+        new_seg = (prev == 0.0) | ((now - prev) > self.OBSTACLE_MEMORY_SEC)
+        self.first_hit_time[rows[new_seg], cols[new_seg]] = now
+        self.hit_count[rows, cols] += weight
+        self.last_hit_time[rows, cols] = now
+        self.logodds[rows, cols] = np.minimum(self.logodds[rows, cols] + self.L_HIT, self.LOGODDS_MAX)
+
+    def _update_cells_np(self, rows: np.ndarray, cols: np.ndarray, now: float):
+        """_update_cell 의 일괄 버전 (판정 순서와 조건이 같다)"""
+        if rows.size == 0:
+            return
+        hit = self.hit_count[rows, cols]
+        free = self.free_count[rows, cols]
+        total = hit + free
+        observed_span = self.last_hit_time[rows, cols] - self.first_hit_time[rows, cols]
+        oak_verified = (now - self.oak_seen_time[rows, cols]) <= self.OBSTACLE_MEMORY_SEC
+        min_span = np.where(oak_verified, self.STATIC_PROMOTE_MIN_SEC, self.STATIC_PROMOTE_SIDE_MIN_SEC)
+
+        # 1) 영구 승격
+        promote = ((hit > self.STATIC_PROMOTE_HIT_COUNT)
+                   & (total > 0) & ((hit / np.maximum(total, 1)) > 0.40)
+                   & (observed_span >= min_span)
+                   & (now >= self.no_promote_until[rows, cols]))
+        pr, pc = rows[promote], cols[promote]
+        self.static_grid[pr, pc] = CELL_WALL
+        self.grid[pr, pc] = CELL_WALL
+        rest = ~promote
+
+        # 2) 최근 5초 장애물 메모리
+        memory = rest & ((now - self.last_hit_time[rows, cols]) < self.OBSTACLE_MEMORY_SEC) & (hit >= 2)
+        self.grid[rows[memory], cols[memory]] = CELL_OBSTACLE
+        rest &= ~memory
+
+        # 3) 감지 기록이 없으면 상태 유지, 그 외는 log-odds 판정
+        rest &= total > 0
+        lo = self.logodds[rows, cols]
+        occ = rest & (lo > self.L_OCC_THRESH)
+        self.grid[rows[occ], cols[occ]] = CELL_OBSTACLE
+        fre = rest & ~occ & (lo < self.L_FREE_THRESH)
+        self.grid[rows[fre], cols[fre]] = CELL_FREE
+        to_static = fre & (free >= 5) & (self.static_grid[rows, cols] != CELL_WALL)
+        self.static_grid[rows[to_static], cols[to_static]] = CELL_FREE
+
     def block_promotion(self, row: int, col: int, now: float,
                         radius_cells: int = 3, sec: float = 10.0):
         """
@@ -247,64 +372,58 @@ class OccupancyMap:
 
         now = time.time()
 
+        # 포인트 배열화 (이하 전부 numpy 일괄 처리: 예전엔 점마다 파이썬 Bresenham + set 이라
+        # 스캔 1회에 수만 번의 파이썬 연산이 메인 루프에서 돌았다)
+        pts = scan.points
+        dist = np.fromiter((p.distance_m for p in pts), dtype=np.float64, count=len(pts))
+        ang = np.fromiter((p.angle_deg for p in pts), dtype=np.float64, count=len(pts))
+        ok = dist > 0  # 거리가 유효하지 않은 점은 건너뜀
+        dist, ang = dist[ok], ang[ok]
+        if dist.size == 0:
+            self.last_update = now
+            return 0
+
+        # 극좌표 -> 직교좌표 (로봇 헤딩만큼 회전시켜 월드 방향으로 정렬) -> 셀 인덱스 (world_to_cell 과 동일)
+        rad = np.radians(ang + self.robot_heading_deg)
+        end_col = self.robot_col + np.rint(dist * np.sin(rad) / self.resolution).astype(np.int64)
+        end_row = self.robot_row - np.rint(dist * np.cos(rad) / self.resolution).astype(np.int64)
+
         # [셀 중복 제거] 한 스캔 안에서 여러 광선이 같은 셀을 때리면(사람 폭이 8도만
         # 돼도 광선 17개가 5cm 셀 하나에 수렴) 스캔 1회에 카운트가 +3씩 올랐다.
-        # 스캔 1회당 셀 1회로 정규화한다.
-        hit_cells = set()
-        free_cells = set()
-        verified_cells = set()  # 그 중 OAK 화각 안에서 본 끝점 (분류기가 걸러줄 수 있는 셀)
+        # 스캔 1회당 셀 1회로 정규화한다 (np.unique).
+        # 레이 캐스팅: 로봇 위치에서 끝점까지의 경로(끝점 제외)를 빈 공간으로
+        ray_r, ray_c = self._ray_cells_np(self.robot_row, self.robot_col, end_row, end_col)
+        free_flat = np.unique(self._flat_in_bounds(ray_r, ray_c))
 
-        for point in scan.points:  # 각 포인트에 대해
-            if point.distance_m <= 0:  # 거리가 유효하지 않으면
-                continue  # 건너뜀
-
-            # 포인트의 극좌표를 직교좌표로 변환 (로봇 헤딩만큼 회전시켜 월드 방향으로 정렬)
-            rad   = math.radians(point.angle_deg + self.robot_heading_deg)  # 로봇 헤딩 보정 후 라디안 변환
-            x_end = point.distance_m * math.sin(rad)  # 끝점 x (로봇 현재 위치 기준 상대 좌표)
-            y_end = point.distance_m * math.cos(rad)  # 끝점 y (로봇 현재 위치 기준 상대 좌표)
-
-            # 끝점을 셀 인덱스로 변환
-            end_row, end_col = self.world_to_cell(x_end, y_end)
-
-            # 레이 캐스팅: 로봇 위치에서 포인트까지의 경로를 빈 공간으로 마킹
-            ray_cells = self._bresenham(  # Bresenham 알고리즘으로 경로 셀 계산
-                self.robot_row, self.robot_col,  # 시작점: 로봇
-                end_row, end_col,  # 끝점
-            )
-            for r, c in ray_cells[:-1]:  # 끝점 제외한 경로 셀들
-                if self.in_bounds(r, c):  # 맵 범위 내이면
-                    free_cells.add((r, c))
-
-            if self.in_bounds(end_row, end_col):  # 범위 내이면
-                hit_cells.add((end_row, end_col))
-                # OAK 화각 안의 끝점만 분류기가 사람/벽을 판별해줄 수 있다
-                if abs(point.angle_deg) <= self.OAK_VERIFY_HALF_FOV_DEG:
-                    verified_cells.add((end_row, end_col))
+        end_in = self._in_bounds_np(end_row, end_col)
+        hit_flat = np.unique(end_row[end_in] * self.width_cells + end_col[end_in])
+        # 그 중 OAK 화각 안에서 본 끝점 (분류기가 사람/벽을 판별해줄 수 있는 셀)
+        ver = end_in & (np.abs(ang) <= self.OAK_VERIFY_HALF_FOV_DEG)
+        ver_flat = np.unique(end_row[ver] * self.width_cells + end_col[ver])
 
         # 같은 스캔에서 끝점이기도 한 셀은 빈 공간으로 치지 않는다 (끝점 우선)
-        free_cells -= hit_cells
+        free_flat = np.setdiff1d(free_flat, hit_flat, assume_unique=True)
+        fr, fc = np.divmod(free_flat, self.width_cells)
 
-        for r, c in free_cells:
-            # [장애물 메모리 보호] 최근 5초 이내에 감지된 장애물 셀은 라이다 빈 공간 광선이 지우지 못하도록 보호!
-            if (now - self.last_hit_time[r, c] < self.OBSTACLE_MEMORY_SEC) and (self.grid[r, c] >= CELL_WALL):
-                continue
-            self._register_free(r, c)  # 빈 공간 카운트 + log-odds 갱신
-            self._update_cell(r, c, now)  # 셀 상태 업데이트
+        # [장애물 메모리 보호] 최근 5초 이내에 감지된 장애물 셀은 라이다 빈 공간 광선이 지우지 못하도록 보호!
+        keep = ~(((now - self.last_hit_time[fr, fc]) < self.OBSTACLE_MEMORY_SEC) & (self.grid[fr, fc] >= CELL_WALL))
+        fr, fc = fr[keep], fc[keep]
+        self._register_free_np(fr, fc)   # 빈 공간 카운트 + log-odds 갱신
+        self._update_cells_np(fr, fc, now)
 
-        # 승격 자격 판정에 쓰이므로 _update_cell 보다 먼저 찍는다
-        for r, c in verified_cells:
-            self.oak_seen_time[r, c] = now
+        # 승격 자격 판정에 쓰이므로 _update_cells_np 보다 먼저 찍는다
+        vr, vc = np.divmod(ver_flat, self.width_cells)
+        self.oak_seen_time[vr, vc] = now
 
         # 끝점은 장애물로 마킹
-        updated = 0  # 업데이트된 셀 수
-        for r, c in hit_cells:
-            self._register_hit(r, c, now)  # 장애물 카운트 + 관측 구간 시작 시각 관리
-            self._update_cell(r, c, now)   # 셀 상태 업데이트
-            updated += 1  # 업데이트 수 증가
+        hr, hc = np.divmod(hit_flat, self.width_cells)
+        self._register_hit_np(hr, hc, now)  # 장애물 카운트 + 관측 구간 시작 시각 관리
+        self.hit_src["lidar"][hr, hc] += 1
+        self._update_cells_np(hr, hc, now)
 
         # 마지막 업데이트 시간 기록
         self.last_update = now
-        return updated  # 업데이트된 셀 수 반환
+        return int(hit_flat.size)  # 업데이트된 셀 수 반환
 
     # ── OAK 깊이맵 업데이트 ───────────────────────────────────────
     # OAK 카메라 데이터를 맵에 반영하는 메서드
@@ -321,6 +440,8 @@ class OccupancyMap:
         for obs in oak_frame.obstacles:  # 각 장애물에 대해
             if obs.is_wall:  # 벽이면 건너뜀
                 continue
+            if obs.distance_m > getattr(config, "DEPTH_MAP_MAX_M", 99.0):  # 먼 카메라 장애물은 맵에 반영하지 않음
+                continue
 
             # 장애물의 극좌표를 직교좌표로 변환 (로봇 헤딩만큼 회전시켜 월드 방향으로 정렬)
             rad   = math.radians(obs.angle_deg + self.robot_heading_deg)
@@ -334,6 +455,7 @@ class OccupancyMap:
                 # 신뢰도에 따라 가중치 적용
                 weight = int(obs.confidence * 4) + 2
                 self._register_hit(end_row, end_col, now, weight)  # 카운트 + 관측 구간 시작 시각
+                self.hit_src["oak"][end_row, end_col] += 1
                 self.oak_seen_time[end_row, end_col] = now  # OAK 가 직접 본 셀 (검증 가능)
                 self.free_count[end_row, end_col] = 0       # 기존 free 카운트 리셋 (확실한 장애물 선언)
                 self.logodds[end_row, end_col] = max(self.logodds[end_row, end_col], self.L_OAK_FLOOR)
@@ -345,6 +467,7 @@ class OccupancyMap:
                         nr, nc = end_row + dr, end_col + dc
                         if self.in_bounds(nr, nc):
                             self._register_hit(nr, nc, now)
+                            self.hit_src["oak"][nr, nc] += 1
                             self.oak_seen_time[nr, nc] = now
                             self._update_cell(nr, nc, now)
 
@@ -375,13 +498,25 @@ class OccupancyMap:
         u = (cols - w / 2.0)[None, :]
         v = (rows - h / 2.0)[:, None]
 
+        # 카메라가 아래로 pitch 만큼 기울어 있으면(OAK_PITCH_DEG > 0) 수평 가정이 깨져서
+        # 바닥이 "높이가 있는 물체"로 계산된다. 카메라 좌표 (X 우, Y 아래, Z 광축) 를 월드로 돌린다.
+        #   높이 = H - Y*cos(p) - Z*sin(p),  전방 거리 = Z*cos(p) - Y*sin(p)   (p=0 이면 예전 식과 동일)
+        pitch = math.radians(getattr(config, "OAK_PITCH_DEG", 0.0))
+        sin_p, cos_p = math.sin(pitch), math.cos(pitch)
+        y_cam = v * z / fx
         x_cam = u * z / fx                                        # 카메라 기준 우측 +
-        height = config.OAK_HEIGHT_FROM_FLOOR_M - v * z / fx      # 바닥 기준 높이
+        height = config.OAK_HEIGHT_FROM_FLOOR_M - y_cam * cos_p - z * sin_p  # 바닥 기준 높이
+        fwd = z * cos_p - y_cam * sin_p                           # 로봇 전방 거리
 
+        # 스테레오 깊이 오차는 거리 제곱에 비례해서, 먼 바닥은 높이가 +수 cm 로 흔들려 "장애물"로 새어 들어온다.
+        # 그래서 맵에는 DEPTH_MAP_MAX_M 까지만 반영하고, 최소 높이도 거리에 비례해 올린다
+        # (먼 곳일수록 더 높은 물체만 인정. 라이다가 벽/다리를 정확히 보므로 카메라는 가까운 책상 윗면 담당).
+        z_max = min(config.OAK_DEPTH_MAX_MM / 1000.0, getattr(config, "DEPTH_MAP_MAX_M", 99.0))
+        min_h = config.DEPTH_OBS_MIN_H_M + getattr(config, "DEPTH_OBS_MIN_H_SLOPE", 0.0) * z
         valid = (
             (z > config.OAK_DEPTH_MIN_MM / 1000.0) &
-            (z < config.OAK_DEPTH_MAX_MM / 1000.0) &
-            (height >= config.DEPTH_OBS_MIN_H_M) &
+            (z < z_max) &
+            (height >= min_h) &
             (height <= config.DEPTH_OBS_MAX_H_M)
         )
         if not valid.any():
@@ -390,8 +525,8 @@ class OccupancyMap:
         # 로봇 헤딩만큼 회전시켜 월드 방향으로 정렬 (update_from_oak 의 angle+heading 과 동일)
         hd = math.radians(self.robot_heading_deg)
         sin_h, cos_h = math.sin(hd), math.cos(hd)
-        x_w = x_cam * cos_h + z * sin_h
-        y_w = z * cos_h - x_cam * sin_h
+        x_w = x_cam * cos_h + fwd * sin_h
+        y_w = fwd * cos_h - x_cam * sin_h
 
         now = time.time()
 
@@ -407,40 +542,37 @@ class OccupancyMap:
         cells, counts = np.unique(flat, return_counts=True)
         cells = cells[counts >= config.DEPTH_MIN_PTS_PER_CELL]
         r_hit, c_hit = np.divmod(cells, self.width_cells)
-        hit_set = set(zip(r_hit.tolist(), c_hit.tolist()))
 
-        # free 레이캐스팅: 열별 최솟값(가장 가까운 점)까지만
+        # free 레이캐스팅: 열별 최솟값(가장 가까운 점)까지만 (numpy 일괄 처리)
         if config.DEPTH_RAYCAST_FREE:
-            free_set = set()
             z_masked = np.where(valid, z, np.inf)
             nearest_idx = np.argmin(z_masked, axis=0)
             step = max(1, config.DEPTH_FREE_RAY_COL_STEP // config.DEPTH_COL_STEP)
-            for j in range(0, len(cols), step):
-                i = nearest_idx[j]
-                if not valid[i, j]:
-                    continue
-                er = self.robot_row - int(round(y_w[i, j] / self.resolution))
-                ec = self.robot_col + int(round(x_w[i, j] / self.resolution))
-                for r, c in self._bresenham(self.robot_row, self.robot_col, er, ec)[:-1]:
-                    if self.in_bounds(r, c):
-                        free_set.add((r, c))
-            free_set -= hit_set  # 같은 프레임에서 끝점인 셀은 빈 공간으로 치지 않는다
-            for r, c in free_set:
-                # 라이다/카메라가 최근 장애물로 본 셀은 지우지 않음 (높이가 다른 물체 보호)
-                if now - self.last_hit_time[r, c] < self.OBSTACLE_MEMORY_SEC:
-                    continue
-                self._register_free(r, c)
-                self._update_cell(r, c, now)
+            js = np.arange(0, len(cols), step)
+            is_ = nearest_idx[js]
+            ok = valid[is_, js]
+            js, is_ = js[ok], is_[ok]
+            er = self.robot_row - np.rint(y_w[is_, js] / self.resolution).astype(np.int64)
+            ec = self.robot_col + np.rint(x_w[is_, js] / self.resolution).astype(np.int64)
+            ray_r, ray_c = self._ray_cells_np(self.robot_row, self.robot_col, er, ec)
+            free_flat = np.unique(self._flat_in_bounds(ray_r, ray_c))
+            free_flat = np.setdiff1d(free_flat, cells, assume_unique=True)  # 같은 프레임 끝점은 제외
+            fr, fc = np.divmod(free_flat, self.width_cells)
+            # 라이다/카메라가 최근 장애물로 본 셀은 지우지 않음 (높이가 다른 물체 보호)
+            keep = (now - self.last_hit_time[fr, fc]) >= self.OBSTACLE_MEMORY_SEC
+            fr, fc = fr[keep], fc[keep]
+            self._register_free_np(fr, fc)
+            self._update_cells_np(fr, fc, now)
 
         # 장애물 셀 갱신. 카메라 화각 안의 관측이므로 oak_seen_time 도 찍는다.
-        # 승격 자격 판정에 쓰이므로 _update_cell 보다 먼저 찍는다.
-        for r, c in hit_set:
-            self.oak_seen_time[r, c] = now
-            self._register_hit(r, c, now)
-            self.free_count[r, c] = 0
-            self.grid[r, c] = CELL_OBSTACLE
-            self._update_cell(r, c, now)
-        return len(hit_set)
+        # 승격 자격 판정에 쓰이므로 _update_cells_np 보다 먼저 찍는다.
+        self.oak_seen_time[r_hit, c_hit] = now
+        self._register_hit_np(r_hit, c_hit, now)
+        self.hit_src["depth"][r_hit, c_hit] += 1
+        self.free_count[r_hit, c_hit] = 0
+        self.grid[r_hit, c_hit] = CELL_OBSTACLE
+        self._update_cells_np(r_hit, c_hit, now)
+        return int(cells.size)
 
     # ── YOLO 가구 감지 → 2D 맵 투영 ────────────────────────────────
     def update_from_yolo(self, detections, depth_m: np.ndarray) -> int:
@@ -464,9 +596,11 @@ class OccupancyMap:
         z_max = config.OAK_DEPTH_MAX_MM / 1000.0
         hd = math.radians(self.robot_heading_deg)
         sin_h, cos_h = math.sin(hd), math.cos(hd)
+        pitch = math.radians(getattr(config, "OAK_PITCH_DEG", 0.0))
+        sin_p, cos_p = math.sin(pitch), math.cos(pitch)
         now = time.time()
 
-        hit_set = set()
+        hit_parts = []
         for det in detections:
             if det.get("class_id") not in config.YOLO_MAP_CLASS_IDS:
                 continue
@@ -482,7 +616,9 @@ class OccupancyMap:
             cols = np.arange(x1, x2, 2)
             rows = np.arange(y1, y2)
             sub = depth_m[np.ix_(rows, cols)].astype(np.float32)          # (R, C)
-            height = config.OAK_HEIGHT_FROM_FLOOR_M - (rows - h / 2.0)[:, None] * sub / fx
+            y_cam = (rows - h / 2.0)[:, None] * sub / fx
+            height = config.OAK_HEIGHT_FROM_FLOOR_M - y_cam * cos_p - sub * sin_p
+            fwd_px = sub * cos_p - y_cam * sin_p                          # 픽셀별 로봇 전방 거리
             ok = (
                 (sub > z_min) & (sub < z_max) &
                 (height >= config.DEPTH_OBS_MIN_H_M) & (height <= config.DEPTH_OBS_MAX_H_M)
@@ -490,38 +626,52 @@ class OccupancyMap:
             enough = ok.sum(axis=0) >= config.YOLO_MAP_MIN_COL_PTS         # 열별 뎁스 신뢰 여부
 
             if enough.mean() >= 0.3:
-                # 열별 가장 가까운 유효 뎁스 = 가구 앞면
-                z = np.where(ok, sub, np.inf).min(axis=0)
+                # 열별 가장 가까운(전방 거리 기준) 유효 픽셀 = 가구 앞면
+                near_i = np.where(ok, fwd_px, np.inf).argmin(axis=0)
+                fwd = np.take_along_axis(fwd_px, near_i[None, :], axis=0)[0]
+                z = np.take_along_axis(sub, near_i[None, :], axis=0)[0]  # 그 픽셀의 광축 깊이 (좌우 위치 계산용)
                 use = enough
-                z, cols_used = z[use], cols[use]
+                fwd, z, cols_used = fwd[use], z[use], cols[use]
             else:
                 # 뎁스 부족: 박스 하단 = 바닥 접점. 수평 카메라의 바닥점 거리 z = H * fx / (y - cy)
-                v = y2 - h / 2.0
-                if v <= 2.0:
+                # 박스가 화면 아래 끝에 걸리면 실제 바닥 접점은 화면 밖(더 가까운 곳)이라
+                # 이 추정이 실제보다 멀게 나온다 -> 그런 박스는 건너뛴다.
+                if by2 >= 0.98:
                     continue
-                z_floor = config.OAK_HEIGHT_FROM_FLOOR_M * fx / v
-                if not (z_min < z_floor < min(config.YOLO_FLOOR_MAX_M, 99.0)):
+                v = y2 - h / 2.0
+                # (카메라가 아래로 기울면 먼 바닥이 화면 중앙이나 그 위에 보이므로 v 부호로는 거르지 않는다.
+                #  수평선 이상은 아래 denom/거리 검사로 걸러진다)
+                # 기울기 p 를 반영한 바닥점: 높이 0 이 되는 광축 깊이 Z = H / (v/fx*cos(p) + sin(p))
+                denom = v / fx * cos_p + sin_p
+                if denom <= 1e-6:
+                    continue
+                z_floor = config.OAK_HEIGHT_FROM_FLOOR_M / denom
+                fwd_floor = z_floor * (cos_p - v / fx * sin_p)
+                if not (z_min < z_floor < config.YOLO_FLOOR_MAX_M and fwd_floor > 0):
                     continue
                 z = np.full(cols.shape, z_floor, dtype=np.float32)
+                fwd = np.full(cols.shape, fwd_floor, dtype=np.float32)
                 cols_used = cols
 
             x_cam = (cols_used - w / 2.0) * z / fx
-            x_w = x_cam * cos_h + z * sin_h
-            y_w = z * cos_h - x_cam * sin_h
+            x_w = x_cam * cos_h + fwd * sin_h
+            y_w = fwd * cos_h - x_cam * sin_h
             c_idx = self.robot_col + np.rint(x_w / self.resolution).astype(np.int64)
             r_idx = self.robot_row - np.rint(y_w / self.resolution).astype(np.int64)
-            for r, c in zip(r_idx.tolist(), c_idx.tolist()):
-                if self.in_bounds(r, c):
-                    hit_set.add((r, c))
+            hit_parts.append(self._flat_in_bounds(r_idx, c_idx))
 
-        for r, c in hit_set:
-            self._register_hit(r, c, now, config.YOLO_MAP_HIT_WEIGHT)
-            self.oak_seen_time[r, c] = now          # 카메라 화각 안의 관측
-            self.free_count[r, c] = 0
-            self.logodds[r, c] = max(self.logodds[r, c], self.L_OAK_FLOOR)
-            self.grid[r, c] = CELL_OBSTACLE
-            self._update_cell(r, c, now)
-        return len(hit_set)
+        if not hit_parts:
+            return 0
+        hit_flat = np.unique(np.concatenate(hit_parts))
+        hr, hc = np.divmod(hit_flat, self.width_cells)
+        self._register_hit_np(hr, hc, now, config.YOLO_MAP_HIT_WEIGHT)
+        self.hit_src["yolo"][hr, hc] += 1
+        self.oak_seen_time[hr, hc] = now          # 카메라 화각 안의 관측
+        self.free_count[hr, hc] = 0
+        self.logodds[hr, hc] = np.maximum(self.logodds[hr, hc], self.L_OAK_FLOOR)
+        self.grid[hr, hc] = CELL_OBSTACLE
+        self._update_cells_np(hr, hc, now)
+        return int(hit_flat.size)
 
     # ── 셀 상태 갱신 ──────────────────────────────────────────────
     # 셀의 상태를 hit/free 카운트 비율 및 장애물 메모리로 결정하는 내부 메서드
@@ -725,6 +875,37 @@ class OccupancyMap:
             (self.hit_count >= self.free_count * 0.25) |
             ((self.hit_count >= 5) & (self.hit_count >= self.free_count * 0.05))
         )
+        # [라이다 근거 게이트] 뎁스/OAK 만으로 쌓인 hit 는 방 한가운데를 통째로 벽으로 채워
+        # 지도를 뭉개므로, 벽 후보는 라이다가 직접 확인한 셀(hit>=3, free 대비 8% 이상)로 한정한다.
+        # 라이다 근거가 없는 카메라 전용 hit 는 작은 덩어리(긴 변 1.2m 이하, 6셀 이상 = 가구)만
+        # 남기고, 큰 덩어리(내부가 라이다로 안 보이는 구조물 속 등)는 미확인으로 둔다.
+        # 센서별 hit 가 없는 예전 맵(lidar 합 0)이면 게이트를 적용하지 않는다.
+        if self.hit_src["lidar"].any():
+            try:
+                import cv2
+                lidar_hits = (self.hit_src["lidar"] >= 3) & (self.hit_src["lidar"] >= self.free_count * 0.08)
+                lidar_ok = valid_hits & lidar_hits
+                # [벽 얇게] 자세 오차로 벽이 번진 두꺼운 띠를 줄인다: 주변 7x7 의 라이다 최대 hit 의
+                # 30% 이상인 셀(= 벽의 중심선)만 남기고, 끊김 방지로 그 이웃 1셀만 되살린다.
+                lh = self.hit_src["lidar"].astype(np.float32)
+                local_max = cv2.dilate(lh, np.ones((7, 7), np.uint8))
+                core = lidar_ok & (lh >= 0.3 * local_max)
+                lidar_ok = lidar_ok & (cv2.dilate(core.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
+                n0, l0, s0, _ = cv2.connectedComponentsWithStats(lidar_ok.astype(np.uint8), connectivity=8)
+                for i in range(1, n0):
+                    if s0[i, cv2.CC_STAT_AREA] < 5:   # 고립된 라이다 잡음 점
+                        lidar_ok[l0 == i] = False
+                cam_only = valid_hits & ~lidar_hits
+                n1, l1, s1, _ = cv2.connectedComponentsWithStats(cam_only.astype(np.uint8), connectivity=8)
+                furniture = np.zeros_like(valid_hits)
+                max_cells = 1.2 / self.resolution
+                for i in range(1, n1):
+                    if (s1[i, cv2.CC_STAT_AREA] >= 6
+                            and max(s1[i, cv2.CC_STAT_WIDTH], s1[i, cv2.CC_STAT_HEIGHT]) <= max_cells):
+                        furniture[l1 == i] = True
+                valid_hits = lidar_ok | furniture
+            except Exception:
+                pass
         # 유효 빈 공간
         valid_free = (self.free_count >= 3) & (hit_ratio < 0.20) & (~valid_hits)
         self.static_grid[valid_free] = CELL_FREE
@@ -773,6 +954,19 @@ class OccupancyMap:
                 longest = max(st_w[i, cv2.CC_STAT_WIDTH], st_w[i, cv2.CC_STAT_HEIGHT])
                 if st_w[i, cv2.CC_STAT_AREA] >= self.WALL_FRAGMENT_MIN_CELLS and longest < max_len_cells:
                     self.static_grid[lab_w == i] = CELL_OBSTACLE
+
+            # [카메라 전용 덩어리 재분류] 책상 상판/의자는 라이다 높이(다리 사이)로는 거의
+            # 안 보이고 뎁스 카메라로만 잡힌다. 큰 가구 군집이 벽과 이어지면 위 판정에서
+            # 통째로 벽이 되고 길이 보정(WALL_MIN_LENGTH_M)도 넘기므로, 주변 11x11 셀의
+            # hit 중 라이다 몫이 낮은 '벽' 셀은 가구로 보고 장애물로 되돌린다.
+            # 외곽 미탐색 마진(is_outer)은 진짜 벽일 가능성이 높아 제외한다.
+            k = self.CAMERA_ONLY_WINDOW_CELLS
+            src_tot = sum(self.hit_src.values()).astype(np.float32)
+            lidar_sum = cv2.boxFilter(self.hit_src["lidar"].astype(np.float32), -1, (k, k), normalize=False)
+            total_sum = cv2.boxFilter(src_tot, -1, (k, k), normalize=False)
+            lidar_ratio = lidar_sum / np.maximum(total_sum, 1.0)
+            camera_only = (self.static_grid == CELL_WALL) & (lidar_ratio < self.CAMERA_ONLY_MAX_LIDAR_RATIO) & (~is_outer)
+            self.static_grid[camera_only] = CELL_OBSTACLE
         except Exception:
             self.static_grid[valid_hits] = CELL_WALL
 
@@ -783,6 +977,7 @@ class OccupancyMap:
                 hit_count=self.hit_count,
                 free_count=self.free_count,
                 logodds=self.logodds,
+                **{f"hit_{k}": v for k, v in self.hit_src.items()},
                 resolution=self.resolution,
                 width_m=self.width_m,
                 height_m=self.height_m,
@@ -960,6 +1155,9 @@ class OccupancyMap:
                     self.hit_count[:] = data["hit_count"]
                 if "free_count" in data:
                     self.free_count[:] = data["free_count"]
+                for k in self.SOURCES:
+                    if f"hit_{k}" in data:
+                        self.hit_src[k][:] = data[f"hit_{k}"]
                 if "logodds" in data:
                     self.logodds[:] = data["logodds"]
                 else:
@@ -1003,6 +1201,8 @@ class OccupancyMap:
         self.hit_count[:]     = 0             # 히트 카운트 초기화
         self.free_count[:]    = 0             # 프리 카운트 초기화
         self.logodds[:]       = 0.0           # log-odds 초기화
+        for v in self.hit_src.values():
+            v[:] = 0                              # 센서별 hit 진단 카운터 초기화
         self.last_hit_time[:] = 0.0           # 장애물 메모리 초기화
         self.first_hit_time[:] = 0.0          # 관측 구간 시작 시각 초기화
         self.no_promote_until[:] = 0.0        # 승격 차단 표시 초기화

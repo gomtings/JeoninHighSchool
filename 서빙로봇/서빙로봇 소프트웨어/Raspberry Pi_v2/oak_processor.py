@@ -103,15 +103,26 @@ class OakProcessor:
         # RGB 카메라 설정
         cam_rgb = self.pipeline.create(dai.node.ColorCamera)
         cam_rgb.setBoardSocket(dai.CameraBoardSocket.CAM_A)  # 중앙 RGB 카메라 소켓 설정
-        cam_rgb.setResolution(dai.ColorCameraProperties.SensorResolution.THE_720_P)  # 물리 센서 해상도 강제 설정
+        cam_rgb.setResolution(dai.ColorCameraProperties.SensorResolution.THE_1080_P)  # IMX214 표준 해상도 (1080p)
         cam_rgb.setPreviewSize(640, 360)  # 미리보기 크기 설정 (16:9 비율 유지)
         cam_rgb.setInterleaved(False)  # 인터리브 비활성화
+        cam_rgb.setColorOrder(dai.ColorCameraProperties.ColorOrder.BGR)  # OpenCV 표준 BGR 색상 순서 명시
         cam_rgb.setFps(config.OAK_FPS)  # FPS 설정
+
+        # [중요] 렌즈 초점 및 노출 제어 (AF 렌즈 초점 풀림으로 인한 뿌연 블러/흐림 현상 원천 해결)
+        try:
+            cam_rgb.initialControl.setAutoFocusMode(dai.CameraControl.AutoFocusMode.CONTINUOUS_VIDEO)
+            cam_rgb.initialControl.setAutoWhiteBalanceMode(dai.CameraControl.AutoWhiteBalanceMode.AUTO)
+        except Exception as e:
+            _safe_print(f"[OAK] 카메라 초기 제어 설정 예외 (무시): {e}")
 
         # RGB 데이터를 외부로 출력하는 XLinkOut 노드
         xout_rgb = self.pipeline.create(dai.node.XLinkOut)
         xout_rgb.setStreamName("rgb")  # 스트림 이름 설정
-        cam_rgb.preview.link(xout_rgb.input)  # RGB 미리보기 출력을 연결
+        # preview 는 카메라 안에서 640x360 BGR 로 줄여서 보내므로 USB 전송량과 PC 변환 부담이 작다.
+        # (video(1080p) 로 바꿨던 건 회색/보라색 화면 때문이었는데, 원인은 실행 환경(Python/depthai
+        #  버전)이었다. Python311 + depthai 2.33 에서는 preview 도 정상이다.)
+        cam_rgb.preview.link(xout_rgb.input)
 
     # OAK 디바이스를 시작하는 메서드
     def start(self):
@@ -228,16 +239,24 @@ class OakProcessor:
                 while self.latest_rgb is None and (time.time() - t_start) < 1.0:
                     in_rgb = self.q_rgb.tryGet()
                     if in_rgb is not None:
-                        self.latest_rgb = in_rgb.getCvFrame()
-                        break
+                        frame_raw = in_rgb.getCvFrame()
+                        if frame_raw is not None:
+                            self.latest_rgb = cv2.resize(frame_raw, (640, 360)) if frame_raw.shape[:2] != (360, 640) else frame_raw
+                            break
                     time.sleep(0.01)
 
-                # 큐에 쌓여 있는 밀린 RGB 프레임들을 전부 소진하여 가장 최신 프레임으로 캐시 업데이트
+                # 큐에 쌓여 있는 밀린 RGB 프레임들을 전부 소진하되, 변환(getCvFrame)은 가장 최신
+                # 프레임 하나만 한다 (버려질 프레임까지 변환하면 그만큼 루프가 느려진다)
+                newest_rgb = None
                 while True:
                     in_rgb = self.q_rgb.tryGet()
                     if in_rgb is None:
                         break
-                    self.latest_rgb = in_rgb.getCvFrame()
+                    newest_rgb = in_rgb
+                if newest_rgb is not None:
+                    frame_raw = newest_rgb.getCvFrame()
+                    if frame_raw is not None:
+                        self.latest_rgb = cv2.resize(frame_raw, (640, 360)) if frame_raw.shape[:2] != (360, 640) else frame_raw
             except Exception as e:
                 # 한두 프레임의 일시적 디코딩 글리치까지 매번 전체 재연결로 처리하지 않도록
                 # 연속 실패가 임계치를 넘을 때만 실제 단선으로 간주해 자원 정리 후 재연결 트리거
@@ -360,11 +379,25 @@ class OakProcessor:
         hfov_rad = np.deg2rad(config.OAK_HFOV_DEG)  # 수평 시야각을 라디안으로
 
         # 이진화: 유효 + 비-벽 픽셀
-        binary = (
+        binary_mask = (
             (depth_filtered > 0) &
             valid_mask.astype(bool) &
             (~wall_mask)
-        ).astype(np.uint8) * 255  # 이진 이미지 생성
+        )
+
+        # [바닥/천장 제외] 이 경로에는 원래 높이 필터가 없어서, 큰 연결 영역(바닥 등)이 통째로
+        # 장애물이 되어 맵에 쌓였다. 맵 투영(mapper.update_from_depth)과 같은 카메라 높이/기울기로
+        # 픽셀별 바닥 기준 높이를 계산해, 장애물 높이 범위 밖(바닥/천장)은 제외한다.
+        if getattr(config, "OAK_OBSTACLE_HEIGHT_FILTER", True):
+            fx = (w / 2.0) / np.tan(hfov_rad / 2.0)
+            pitch = np.deg2rad(getattr(config, "OAK_PITCH_DEG", 0.0))
+            v = (np.arange(h, dtype=np.float32) - h / 2.0)[:, None]
+            y_cam = v * depth_filtered / fx
+            height = config.OAK_HEIGHT_FROM_FLOOR_M - y_cam * np.cos(pitch) - depth_filtered * np.sin(pitch)
+            min_h = config.DEPTH_OBS_MIN_H_M + getattr(config, "DEPTH_OBS_MIN_H_SLOPE", 0.0) * depth_filtered
+            binary_mask &= (height >= min_h) & (height <= config.DEPTH_OBS_MAX_H_M)
+
+        binary = binary_mask.astype(np.uint8) * 255  # 이진 이미지 생성
 
         # 모폴로지 처리로 파편 제거
         kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))  # 타원형 커널
