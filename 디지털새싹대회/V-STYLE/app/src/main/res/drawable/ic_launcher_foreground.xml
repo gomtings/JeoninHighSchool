@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 중앙 빛 글로우 효과 (부드러운 원형) -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M54,22 A32,32 0 1,1 53.9,22 Z" />
+
+    <!-- V-STYLE 메인 심볼 -->
+    <!-- 좌측 V 날개 (스카이 시안) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M31,34 L45,34 L54,64 L45,64 Z" />
+
+    <!-- 우측 V 날개 (인디고 퍼플) -->
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M77,34 L63,34 L54,64 L63,64 Z" />
+
+    <!-- V 중심 결합 엑센트 (골드 옐로우) -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M54,58 L48,74 L54,78 L60,74 Z" />
+
+    <!-- AI 펄스 도트 (사운드/비전 AI 상징) -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M54,28 A2.5,2.5 0 1,1 53.9,28 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M43,30 A2,2 0 1,1 42.9,30 Z" />
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M65,30 A2,2 0 1,1 64.9,30 Z" />
+
+</vector>

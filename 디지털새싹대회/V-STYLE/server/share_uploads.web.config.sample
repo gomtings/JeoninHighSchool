@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IIS용: share_uploads 폴더에 web.config라는 이름으로 복사한다.
+  공유 사진은 s.php가 링크 토큰을 확인한 뒤 읽어서 내려 주므로, 이 폴더는 웹에서 직접 열릴 필요가 없다.
+  호스팅이 이 설정을 허용하지 않아 500 오류가 나면 이 파일을 지운다(그래도 파일 이름이 무작위 128비트라 추측할 수 없다).
+-->
+<configuration>
+  <system.webServer>
+    <authorization>
+      <remove users="*" roles="" verbs="" />
+      <add accessType="Deny" users="*" />
+    </authorization>
+    <directoryBrowse enabled="false" />
+  </system.webServer>
+</configuration>

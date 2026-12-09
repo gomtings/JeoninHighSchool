@@ -1,0 +1,6 @@
+{
+  "format": "toxic-v1",
+  "max_len": 128,
+  "threshold": 0.67,
+  "balanced_threshold": 0.39
+}

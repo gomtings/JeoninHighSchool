@@ -1,0 +1,118 @@
+# D-FINE-N 파인튜닝 설정 (옷/액세서리 굵은 클래스 13개, Colab 한 장 GPU 기준).
+# 공식 저장소의 configs/dfine/custom/dfine_hgnetv2_n_custom.yml 을 바탕으로 했다.
+# 이 파일은 D-FINE 저장소의 configs/dfine/custom/ 에 복사해서 쓴다 (colab_dfine_n.ipynb 가 한다).
+#
+# 바꾼 것
+#  - num_classes 13, 데이터 경로 (Colab: /content/fashion_data)
+#  - 입력 크기 640 -> 416: Resize(학습/검증), eval_spatial_size, collate base_size 를 모두 맞춰야 한다. 32의 배수여야 한다.
+#    (설정 병합은 리스트를 통째로 덮어쓰므로 데이터 변환 ops 를 전부 다시 적었다)
+#  - 배치 128 -> 32(한 장 GPU)로 줄이면서 학습률을 같은 비율로 낮춤 (선형 스케일링 경험칙. 검증된 값이 아니다)
+#  - 에폭 220 -> 60, 증강을 끄는 시점 200 -> 50 (기본값일 뿐이다. 노트북이 -u 로 에폭 수와 증강 중단 시점을 덮어쓴다)
+#  - num_workers 4 -> 2 (Colab 무료 환경의 CPU가 2코어라 4개는 오히려 느리다는 경고가 나온다)
+
+__include__: [
+  '../../dataset/custom_detection.yml',
+  '../../runtime.yml',
+  '../include/dataloader.yml',
+  '../include/optimizer.yml',
+  '../include/dfine_hgnetv2.yml',
+]
+
+output_dir: ./output/dfine_hgnetv2_n_fashion
+
+num_classes: 13
+remap_mscoco_category: False
+
+# 입력 크기 [높이, 너비]. 앱의 분석 크기(416)에 맞췄다. 안 맞으면 640으로 올린다.
+eval_spatial_size: [416, 416]
+
+DFINE:
+  backbone: HGNetv2
+
+HGNetv2:
+  name: 'B0'
+  return_idx: [2, 3]
+  freeze_at: -1
+  freeze_norm: False
+  use_lab: True
+
+HybridEncoder:
+  in_channels: [512, 1024]
+  feat_strides: [16, 32]
+
+  # intra
+  hidden_dim: 128
+  use_encoder_idx: [1]
+  dim_feedforward: 512
+
+  # cross
+  expansion: 0.34
+  depth_mult: 0.5
+
+DFINETransformer:
+  feat_channels: [128, 128]
+  feat_strides: [16, 32]
+  hidden_dim: 128
+  dim_feedforward: 512
+  num_levels: 2
+
+  num_layers: 3
+  eval_idx: -1
+
+  num_points: [6, 6]
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 0.0001
+    -
+      params: '^(?=.*backbone)(?=.*norm|bn).*$'
+      lr: 0.0001
+      weight_decay: 0.
+    -
+      params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+
+  lr: 0.0002
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
+
+epochs: 60
+
+train_dataloader:
+  dataset:
+    img_folder: /content/fashion_data/images/train
+    ann_file: /content/fashion_data/annotations/instances_train.json
+    transforms:
+      ops:
+        - {type: RandomPhotometricDistort, p: 0.5}
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.8}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [416, 416], }
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+      policy:
+        epoch: 50
+  collate_fn:
+    base_size: 416
+    base_size_repeat: ~
+    stop_epoch: 50
+    ema_restart_decay: 0.9999
+  total_batch_size: 32
+  num_workers: 2
+
+val_dataloader:
+  dataset:
+    img_folder: /content/fashion_data/images/val
+    ann_file: /content/fashion_data/annotations/instances_val.json
+    transforms:
+      ops:
+        - {type: Resize, size: [416, 416], }
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+  total_batch_size: 64
+  num_workers: 2

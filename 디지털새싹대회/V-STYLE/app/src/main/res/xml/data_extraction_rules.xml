@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <!-- 가족·지인 전화번호와 문자 발송 기록은 백업하지 않는다 -->
+        <exclude domain="sharedpref" path="share_recipients.xml" />
+        <exclude domain="sharedpref" path="sms_send_history.xml" />
+        <include domain="file" path="closet" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <!-- 가족·지인 전화번호와 문자 발송 기록은 백업하지 않는다 -->
+        <exclude domain="sharedpref" path="share_recipients.xml" />
+        <exclude domain="sharedpref" path="sms_send_history.xml" />
+        <include domain="file" path="closet" />
+    </device-transfer>
+</data-extraction-rules>

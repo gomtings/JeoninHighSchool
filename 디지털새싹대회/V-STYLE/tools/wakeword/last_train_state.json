@@ -1,0 +1,14 @@
+{
+  "version": "v4",
+  "trained_at": "2026-11-04T16:12:00+09:00",
+  "samples_count": 142,
+  "wake_count": 85,
+  "other_count": 57,
+  "speakers": [
+    "4e67d5bd",
+    "f557bf3d"
+  ],
+  "onnx_model": "ko_wakeword.onnx",
+  "quantization": "int8_dynamic",
+  "recommended_threshold": 0.78
+}

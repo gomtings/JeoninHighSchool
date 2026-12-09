@@ -1,0 +1,18 @@
+{
+  "_comment": "검출 모델이 학습할 굵은 클래스 13개. 세부 종류(재킷/코트, 샌들/구두 등)는 뒤에서 CLIP이 가린다. name 은 모델이 내는 이름(순서가 클래스 번호, 0부터), openimages 는 이 클래스로 합칠 Open Images 클래스 목록, app 은 앱에서 쓰는 카테고리다. 운동화는 Open Images에 따로 없어 일반 신발(Footwear)로 채우고, 귀걸이/비니는 Open Images에 없다.",
+  "classes": [
+    {"name": "top",      "openimages": ["Shirt"],                                          "app": {"group": "clothing", "category": "상의"}},
+    {"name": "outer",    "openimages": ["Jacket", "Coat"],                                 "app": {"group": "clothing", "category": "아우터"}},
+    {"name": "bottom",   "openimages": ["Jeans", "Trousers", "Shorts", "Skirt", "Miniskirt"], "app": {"group": "clothing", "category": "하의"}},
+    {"name": "dress",    "openimages": ["Dress"],                                          "app": {"group": "clothing", "category": "원피스"}},
+    {"name": "shoes",    "openimages": ["Footwear", "Boot", "Sandal", "High heels"],       "app": {"group": "item", "category": "신발"}},
+    {"name": "bag",      "openimages": ["Handbag", "Backpack"],                            "app": {"group": "item", "category": "액세서리", "hint": "가방"}},
+    {"name": "hat",      "openimages": ["Hat", "Sun hat", "Cowboy hat", "Fedora", "Sombrero"], "app": {"group": "item", "category": "액세서리", "hint": "모자"}},
+    {"name": "eyewear",  "openimages": ["Glasses", "Sunglasses"],                          "app": {"group": "item", "category": "액세서리", "hint": "안경/선글라스"}},
+    {"name": "watch",    "openimages": ["Watch"],                                          "app": {"group": "item", "category": "액세서리", "hint": "시계"}},
+    {"name": "belt",     "openimages": ["Belt"],                                           "app": {"group": "item", "category": "액세서리", "hint": "벨트"}},
+    {"name": "necklace", "openimages": ["Necklace"],                                       "app": {"group": "item", "category": "액세서리", "hint": "목걸이"}},
+    {"name": "scarf",    "openimages": ["Scarf"],                                          "app": {"group": "item", "category": "액세서리", "hint": "목도리/스카프"}},
+    {"name": "glove",    "openimages": ["Glove"],                                          "app": {"group": "item", "category": "액세서리", "hint": "장갑"}}
+  ]
+}

@@ -1,0 +1,6 @@
+data/
+data_fixed/
+data_b/
+data_b_fetch.log
+phone_set/photos/*
+!phone_set/photos/.gitkeep

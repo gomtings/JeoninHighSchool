@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 중앙 빛 글로우 효과 (부드러운 원형) -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M54,20 A34,34 0 1,1 53.9,20 Z" />
+
+    <!-- V-STYLE 메인 심볼: 날렵하고 감각적인 V 패션 모티브 -->
+    <!-- 좌측 V 날개 (에메랄드/시안 -> 바이올렛 그라데이션 느낌의 듀얼톤) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M31,34 L45,34 L54,64 L45,64 Z" />
+
+    <!-- 우측 V 날개 (퍼플/인디고 모티브) -->
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M77,34 L63,34 L54,64 L63,64 Z" />
+
+    <!-- V 중심 결합 엑센트 (골드/옐로우 코디네이터 포인트) -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M54,58 L48,74 L54,78 L60,74 Z" />
+
+    <!-- 스마트 AI 펄스 도트 (음성 인식/시각 AI를 상징하는 3개의 사운드웨이브 도트) -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M54,28 A2.5,2.5 0 1,1 53.9,28 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M43,30 A2,2 0 1,1 42.9,30 Z" />
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M65,30 A2,2 0 1,1 64.9,30 Z" />
+
+</vector>
+

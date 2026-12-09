@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- 옷장 Room DB, 설정/취향, 옷 사진 전용 폴더만 백업하고 대용량 AI 모델(resources)은 file 영역에서 closet만 포함하므로 자동으로 제외된다 -->
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
+    <!-- 가족·지인 전화번호와 문자 발송 기록은 백업하지 않는다 -->
+    <exclude domain="sharedpref" path="share_recipients.xml" />
+    <exclude domain="sharedpref" path="sms_send_history.xml" />
+    <include domain="file" path="closet" />
+</full-backup-content>

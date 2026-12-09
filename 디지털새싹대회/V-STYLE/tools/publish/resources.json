@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "resources": {
+    "clip": {
+      "version": "2026-11-05.2",
+      "format": "mobileclip-s2-fp16w-v1",
+      "files": [
+        {
+          "name": "mobileclip_s2_image.onnx",
+          "size": 71859525,
+          "sha256": "c7c015198214a0f3056a4e36bd731b30f4973eed6edb4682bb6c0328c602d998"
+        },
+        {
+          "name": "clip_tag_embeddings.json",
+          "size": 164488,
+          "sha256": "eca0fe046c41b0425f224c479601d1dde6073c52bafee5db657d69c67b50298a"
+        },
+        {
+          "name": "clip_item_embeddings.json",
+          "size": 244573,
+          "sha256": "77c4a3eb751d86dfe8bcd010000f0ba8614e71e3e9539cf6df07a0fb06ed0e0d"
+        }
+      ]
+    },
+    "detector": {
+      "version": "2026-11-05",
+      "format": "dfine-n-fashion-416-v2",
+      "files": [
+        {
+          "name": "dfine_n_fashion_v3.onnx",
+          "size": 15280575,
+          "sha256": "f7ac62c8786c7a688894eff35a1c0a4afcc6955a46964fd598088ee7b3b4f48a"
+        }
+      ]
+    },
+    "gemma": {
+      "version": "2026-10-30.2",
+      "format": "litertlm-gemma4-vision-v1",
+      "files": [
+        {
+          "name": "gemma-4-E2B-it.litertlm",
+          "size": 2588147712,
+          "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c"
+        }
+      ]
+    },
+    "rules": {
+      "version": "2026-11-01",
+      "format": "fashion-rules-v1",
+      "files": [
+        {
+          "name": "fashion_rules.json",
+          "size": 7299,
+          "sha256": "b9a6739bf2b7713645bbb20ab219db2b25a8966cb39c33520e5b1b1d679647ca"
+        }
+      ]
+    },
+    "wakeword": {
+      "version": "2026-11-04.2",
+      "format": "oww-ko-v1",
+      "files": [
+        {
+          "name": "ko_wakeword.onnx",
+          "size": 203510,
+          "sha256": "b30f43958f06d82f43f3eba527be98f9ebbfc6e58ce0347b846ac20b90c7d6cb"
+        }
+      ]
+    },
+    "profanity": {
+      "version": "2026-11-03.1",
+      "format": "profanity-v1",
+      "files": [
+        {
+          "name": "profanity.json",
+          "size": 19234,
+          "sha256": "b874c8db365b8d7c3ffe70223cdb30bfdc9138ae985fded71a45dba67bda8ba3"
+        }
+      ]
+    },
+    "imagecheck": {
+      "version": "2026-11-03",
+      "format": "image-check-v1",
+      "files": [
+        {
+          "name": "image_check.json",
+          "size": 63619,
+          "sha256": "05241c03fe1393253406af896bb4958261fbe1ffa41fa272347c734624732afa"
+        }
+      ]
+    },
+    "toxic": {
+      "version": "2026-11-05",
+      "format": "toxic-v1",
+      "files": [
+        {
+          "name": "kcelectra_small_toxic_int8.onnx",
+          "size": 17127600,
+          "sha256": "ee64481180167f1723d8f16f54a6abc1d8e821e00664357b0eb1751fcb390d53"
+        },
+        {
+          "name": "kcelectra_small_toxic_config.json",
+          "size": 95,
+          "sha256": "c2ca1edb5b4f963f244526886dd9738e8707449fca2ba469e40d7c511eb44b1d"
+        },
+        {
+          "name": "kcelectra_small_toxic_vocab.txt",
+          "size": 503922,
+          "sha256": "70146540807df1b7481dc048b28be35df9b100e7445c5e5ed7fdb352c4eeaa66"
+        }
+      ]
+    },
+    "tts": {
+      "version": "2026-11-12.3",
+      "format": "supertonic-3-onnx-v1",
+      "files": [
+        {
+          "name": "tts.json",
+          "size": 8253,
+          "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"
+        },
+        {
+          "name": "unicode_indexer.json",
+          "size": 277676,
+          "sha256": "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f"
+        },
+        {
+          "name": "F1.json",
+          "size": 292046,
+          "sha256": "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2"
+        },
+        {
+          "name": "duration_predictor.onnx",
+          "size": 3700147,
+          "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db"
+        },
+        {
+          "name": "text_encoder.onnx",
+          "size": 36416150,
+          "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff"
+        },
+        {
+          "name": "vector_estimator.onnx",
+          "size": 256534781,
+          "sha256": "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c"
+        },
+        {
+          "name": "vocoder.onnx",
+          "size": 101424195,
+          "sha256": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba"
+        }
+      ]
+    },
+    "stt": {
+      "version": "2026-11-15",
+      "format": "sensevoice-silero-onnx-v1",
+      "files": [
+        {
+          "name": "silero_vad.onnx",
+          "size": 2313101,
+          "sha256": "6b99cbfd39246b6706f98ec13c7c50c6b299181f2474fa05cbc8046acc274396"
+        },
+        {
+          "name": "model.int8.onnx",
+          "size": 239233841,
+          "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+        },
+        {
+          "name": "tokens.txt",
+          "size": 315894,
+          "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc"
+        }
+      ]
+    }
+  }
+}

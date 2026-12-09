@@ -1,0 +1,33 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# AI Models
+*.onnx
+*.litertlm
+*.tflite
+/tools/publish/tts/
+/tools/publish/stt/
+
+# 개인정보·비밀·로그 (추적 금지)
+/tools/wakeword/server_uploads/
+/server/__config.php
+/server/___config.php
+/server/config.php
+/.kotlin/
+*.log
+hs_err_pid*.log
+replay_pid*.log
+/V-STYLE.zip

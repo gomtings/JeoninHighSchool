@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IIS용 선택 설정. 녹음 저장 폴더(voice_uploads)에 web.config라는 이름으로 복사하면, 이 폴더의 .wav 파일을 웹에서 내려받을 수 없다
+  (요청 필터가 404로 막는다). PHP가 파일을 저장하고 서버에서 읽는 것에는 영향이 없다.
+  녹음은 사용자의 목소리라서 공개되면 안 된다. 가장 좋은 방법은 config.php의 voice.dir을 웹 루트 밖의 폴더로 지정하는 것이고,
+  그럴 수 없을 때 이 파일을 쓴다. 복사한 뒤에는 폴더에 .wav 파일을 하나 두고 웹 주소로 열리지 않는지 직접 확인한다.
+
+  주의: 호스팅이 이 폴더의 설정을 허용하지 않으면 접속할 때 "500.19" 오류가 난다. 이것도 웹 접근이 막히는 것이라 괜찮다.
+-->
+<configuration>
+  <system.webServer>
+    <security>
+      <requestFiltering>
+        <fileExtensions allowUnlisted="true">
+          <add fileExtension=".wav" allowed="false" />
+        </fileExtensions>
+      </requestFiltering>
+    </security>
+  </system.webServer>
+</configuration>

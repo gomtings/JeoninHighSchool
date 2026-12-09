@@ -1,0 +1,15 @@
+data/
+*.onnx
+*.pth
+result/
+*.zip
+v2_result/
+v3_result/
+v4_result/
+deepfashion2/
+v5r_result/
+v6r_result/
+teacher_yolo26s/
+v3_640_result/
+v3_640_scratch_result/
+dfine_s_fashion_v3_416_result/

@@ -127,3 +127,9 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# 100MB 초과 파일
+디지털새싹대회/V-STYLE/tools/clip.zip
+디지털새싹대회/V-STYLE/app/build/
+디지털새싹대회/V-STYLE/tools/publish/tts/*.onnx
+디지털새싹대회/V-STYLE/Dataset/KcELECTRA-small-v2022/

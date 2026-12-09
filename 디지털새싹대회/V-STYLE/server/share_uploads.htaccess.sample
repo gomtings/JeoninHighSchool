@@ -1,0 +1,4 @@
+# Apache용: share_uploads 폴더에 .htaccess라는 이름으로 복사한다.
+# 공유 사진은 s.php가 링크 토큰을 확인한 뒤 읽어서 내려 주므로, 이 폴더는 웹에서 직접 열릴 필요가 없다.
+Require all denied
+Options -Indexes

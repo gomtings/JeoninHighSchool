@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IIS용 선택 설정. 사진 저장 폴더(uploads)에 web.config라는 이름으로 복사하면, 그 폴더에서는 파일을 그대로 내려주기만 하고
+  PHP나 다른 스크립트는 실행하지 않는다 (사진이 어떤 경로로든 코드로 실행되는 일을 막는 이중 안전장치).
+  서버가 저장하는 파일은 항상 새로 인코딩한 무작위 이름의 .jpg라서 이 설정이 없어도 실행될 수 없지만, 있으면 더 안전하다.
+
+  주의: 호스팅이 이 폴더에서 handlers 설정을 허용하지 않으면 사진이 열릴 때 "500.19" 오류가 난다.
+        그러면 이 파일을 지우면 된다.
+-->
+<configuration>
+  <system.webServer>
+    <handlers>
+      <clear />
+      <add name="StaticFile" path="*" verb="GET,HEAD" modules="StaticFileModule" resourceType="Either" requireAccess="Read" />
+    </handlers>
+  </system.webServer>
+</configuration>

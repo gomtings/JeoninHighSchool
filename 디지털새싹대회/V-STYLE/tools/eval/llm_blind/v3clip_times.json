@@ -1,0 +1,2482 @@
+[
+ {
+  "image": "img_001.jpg",
+  "app_s": 0.28,
+  "ext_s": 0.284,
+  "detector_s": 0.056,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.63
+   ],
+   [
+    "bottom",
+    0.51
+   ],
+   [
+    "bottom",
+    0.51
+   ],
+   [
+    "bottom",
+    0.5
+   ]
+  ]
+ },
+ {
+  "image": "img_002.jpg",
+  "app_s": 0.288,
+  "ext_s": 0.288,
+  "detector_s": 0.055,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "dress",
+    0.65
+   ]
+  ]
+ },
+ {
+  "image": "img_003.jpg",
+  "app_s": 0.458,
+  "ext_s": 0.448,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "eyewear",
+    "안경/선글라스"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.86
+   ]
+  ]
+ },
+ {
+  "image": "img_004.jpg",
+  "app_s": 0.364,
+  "ext_s": 0.55,
+  "detector_s": 0.061,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.87
+   ],
+   [
+    "shoes",
+    0.58
+   ]
+  ]
+ },
+ {
+  "image": "img_005.jpg",
+  "app_s": 0.431,
+  "ext_s": 0.455,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    "구두"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "shoes",
+    0.86
+   ]
+  ]
+ },
+ {
+  "image": "img_006.jpg",
+  "app_s": 0.403,
+  "ext_s": 0.614,
+  "detector_s": 0.078,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.89
+   ],
+   [
+    "hat",
+    0.82
+   ]
+  ]
+ },
+ {
+  "image": "img_007.jpg",
+  "app_s": 0.473,
+  "ext_s": 0.445,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "eyewear",
+    "안경/선글라스"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.84
+   ]
+  ]
+ },
+ {
+  "image": "img_008.jpg",
+  "app_s": 0.249,
+  "ext_s": 0.27,
+  "detector_s": 0.067,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    "안경/선글라스"
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_009.jpg",
+  "app_s": 0.362,
+  "ext_s": 0.372,
+  "detector_s": 0.06,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.9
+   ]
+  ]
+ },
+ {
+  "image": "img_010.jpg",
+  "app_s": 0.269,
+  "ext_s": 0.261,
+  "detector_s": 0.068,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_011.jpg",
+  "app_s": 0.277,
+  "ext_s": 0.291,
+  "detector_s": 0.072,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_012.jpg",
+  "app_s": 0.349,
+  "ext_s": 0.535,
+  "detector_s": 0.066,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.69
+   ],
+   [
+    "bottom",
+    0.68
+   ],
+   [
+    "bottom",
+    0.62
+   ],
+   [
+    "bottom",
+    0.59
+   ],
+   [
+    "bottom",
+    0.52
+   ],
+   [
+    "shoes",
+    0.51
+   ]
+  ]
+ },
+ {
+  "image": "img_013.jpg",
+  "app_s": 0.251,
+  "ext_s": 0.232,
+  "detector_s": 0.063,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_014.jpg",
+  "app_s": 0.464,
+  "ext_s": 0.464,
+  "detector_s": 0.067,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_015.jpg",
+  "app_s": 0.472,
+  "ext_s": 0.425,
+  "detector_s": 0.07,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "bag",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "bag",
+    0.82
+   ]
+  ]
+ },
+ {
+  "image": "img_016.jpg",
+  "app_s": 0.261,
+  "ext_s": 0.255,
+  "detector_s": 0.072,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    "장갑"
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_017.jpg",
+  "app_s": 0.435,
+  "ext_s": 0.813,
+  "detector_s": 0.061,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 8,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "glove",
+    "장갑"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "glove",
+    0.83
+   ],
+   [
+    "glove",
+    0.72
+   ],
+   [
+    "glove",
+    0.57
+   ]
+  ]
+ },
+ {
+  "image": "img_018.jpg",
+  "app_s": 0.462,
+  "ext_s": 0.666,
+  "detector_s": 0.072,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "glove",
+    "장갑"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "glove",
+    0.9
+   ],
+   [
+    "glove",
+    0.73
+   ]
+  ]
+ },
+ {
+  "image": "img_019.jpg",
+  "app_s": 0.468,
+  "ext_s": 0.438,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "watch",
+    "시계"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "watch",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_020.jpg",
+  "app_s": 0.352,
+  "ext_s": 0.727,
+  "detector_s": 0.063,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 7,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.68
+   ],
+   [
+    "shoes",
+    0.63
+   ],
+   [
+    "hat",
+    0.53
+   ]
+  ]
+ },
+ {
+  "image": "img_021.jpg",
+  "app_s": 0.26,
+  "ext_s": 0.261,
+  "detector_s": 0.067,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_022.jpg",
+  "app_s": 0.469,
+  "ext_s": 0.455,
+  "detector_s": 0.07,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "eyewear",
+    "안경/선글라스"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.87
+   ]
+  ]
+ },
+ {
+  "image": "img_023.jpg",
+  "app_s": 0.381,
+  "ext_s": 0.542,
+  "detector_s": 0.066,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.73
+   ],
+   [
+    "top",
+    0.61
+   ]
+  ]
+ },
+ {
+  "image": "img_024.jpg",
+  "app_s": 0.441,
+  "ext_s": 0.842,
+  "detector_s": 0.065,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 8,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.72
+   ],
+   [
+    "dress",
+    0.62
+   ],
+   [
+    "shoes",
+    0.59
+   ],
+   [
+    "shoes",
+    0.59
+   ]
+  ]
+ },
+ {
+  "image": "img_025.jpg",
+  "app_s": 0.367,
+  "ext_s": 0.362,
+  "detector_s": 0.069,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.73
+   ]
+  ]
+ },
+ {
+  "image": "img_026.jpg",
+  "app_s": 0.368,
+  "ext_s": 0.726,
+  "detector_s": 0.07,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 7,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.89
+   ],
+   [
+    "shoes",
+    0.73
+   ],
+   [
+    "shoes",
+    0.6
+   ]
+  ]
+ },
+ {
+  "image": "img_027.jpg",
+  "app_s": 0.446,
+  "ext_s": 0.39,
+  "detector_s": 0.067,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.88
+   ]
+  ]
+ },
+ {
+  "image": "img_028.jpg",
+  "app_s": 0.494,
+  "ext_s": 0.473,
+  "detector_s": 0.069,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "watch",
+    "시계"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "watch",
+    0.61
+   ]
+  ]
+ },
+ {
+  "image": "img_029.jpg",
+  "app_s": 0.47,
+  "ext_s": 0.61,
+  "detector_s": 0.072,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "top",
+    0.9
+   ],
+   [
+    "bottom",
+    0.78
+   ],
+   [
+    "belt",
+    0.56
+   ]
+  ]
+ },
+ {
+  "image": "img_030.jpg",
+  "app_s": 0.339,
+  "ext_s": 0.535,
+  "detector_s": 0.064,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "top",
+    0.83
+   ],
+   [
+    "eyewear",
+    0.73
+   ]
+  ]
+ },
+ {
+  "image": "img_031.jpg",
+  "app_s": 0.321,
+  "ext_s": 0.375,
+  "detector_s": 0.06,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [
+   [
+    "원피스/아우터 재판정으로 바뀜",
+    "outer->dress",
+    0.9
+   ]
+  ],
+  "v3_dets": [
+   [
+    "outer",
+    0.81
+   ]
+  ]
+ },
+ {
+  "image": "img_032.jpg",
+  "app_s": 0.255,
+  "ext_s": 0.247,
+  "detector_s": 0.061,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_033.jpg",
+  "app_s": 0.264,
+  "ext_s": 0.26,
+  "detector_s": 0.069,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    "장갑"
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_034.jpg",
+  "app_s": 0.478,
+  "ext_s": 0.471,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "necklace",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "necklace",
+    0.83
+   ]
+  ]
+ },
+ {
+  "image": "img_035.jpg",
+  "app_s": 0.364,
+  "ext_s": 0.521,
+  "detector_s": 0.06,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "top",
+    0.7
+   ],
+   [
+    "shoes",
+    0.65
+   ]
+  ]
+ },
+ {
+  "image": "img_036.jpg",
+  "app_s": 0.262,
+  "ext_s": 0.231,
+  "detector_s": 0.067,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_037.jpg",
+  "app_s": 0.268,
+  "ext_s": 0.258,
+  "detector_s": 0.068,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_038.jpg",
+  "app_s": 0.451,
+  "ext_s": 0.441,
+  "detector_s": 0.063,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.9
+   ]
+  ]
+ },
+ {
+  "image": "img_039.jpg",
+  "app_s": 0.445,
+  "ext_s": 0.403,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.86
+   ],
+   [
+    "top",
+    0.64
+   ]
+  ]
+ },
+ {
+  "image": "img_040.jpg",
+  "app_s": 0.457,
+  "ext_s": 0.46,
+  "detector_s": 0.062,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "scarf",
+    "목도리/스카프"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "scarf",
+    0.8
+   ]
+  ]
+ },
+ {
+  "image": "img_041.jpg",
+  "app_s": 0.438,
+  "ext_s": 0.664,
+  "detector_s": 0.068,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.76
+   ],
+   [
+    "hat",
+    0.75
+   ]
+  ]
+ },
+ {
+  "image": "img_042.jpg",
+  "app_s": 0.451,
+  "ext_s": 0.477,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "dress",
+    0.71
+   ],
+   [
+    "dress",
+    0.59
+   ],
+   [
+    "bottom",
+    0.58
+   ]
+  ]
+ },
+ {
+  "image": "img_043.jpg",
+  "app_s": 0.367,
+  "ext_s": 0.602,
+  "detector_s": 0.066,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.77
+   ],
+   [
+    "shoes",
+    0.59
+   ]
+  ]
+ },
+ {
+  "image": "img_044.jpg",
+  "app_s": 0.283,
+  "ext_s": 0.277,
+  "detector_s": 0.069,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_045.jpg",
+  "app_s": 0.243,
+  "ext_s": 0.257,
+  "detector_s": 0.069,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_046.jpg",
+  "app_s": 0.354,
+  "ext_s": 0.704,
+  "detector_s": 0.067,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 7,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "dress",
+    0.9
+   ],
+   [
+    "shoes",
+    0.7
+   ],
+   [
+    "shoes",
+    0.6
+   ]
+  ]
+ },
+ {
+  "image": "img_047.jpg",
+  "app_s": 0.382,
+  "ext_s": 0.355,
+  "detector_s": 0.072,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.87
+   ]
+  ]
+ },
+ {
+  "image": "img_048.jpg",
+  "app_s": 0.471,
+  "ext_s": 0.481,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.88
+   ]
+  ]
+ },
+ {
+  "image": "img_049.jpg",
+  "app_s": 0.491,
+  "ext_s": 0.465,
+  "detector_s": 0.065,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.69
+   ]
+  ]
+ },
+ {
+  "image": "img_050.jpg",
+  "app_s": 0.266,
+  "ext_s": 0.258,
+  "detector_s": 0.066,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_051.jpg",
+  "app_s": 0.262,
+  "ext_s": 0.263,
+  "detector_s": 0.064,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_052.jpg",
+  "app_s": 0.465,
+  "ext_s": 0.678,
+  "detector_s": 0.07,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "necklace",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "necklace",
+    0.69
+   ],
+   [
+    "necklace",
+    0.56
+   ]
+  ]
+ },
+ {
+  "image": "img_053.jpg",
+  "app_s": 0.465,
+  "ext_s": 0.691,
+  "detector_s": 0.072,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "glove",
+    "장갑"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "glove",
+    0.93
+   ],
+   [
+    "glove",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_054.jpg",
+  "app_s": 0.5,
+  "ext_s": 0.484,
+  "detector_s": 0.071,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.83
+   ],
+   [
+    "top",
+    0.6
+   ]
+  ]
+ },
+ {
+  "image": "img_055.jpg",
+  "app_s": 0.264,
+  "ext_s": 0.265,
+  "detector_s": 0.067,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_056.jpg",
+  "app_s": 0.493,
+  "ext_s": 0.473,
+  "detector_s": 0.068,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "necklace",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "necklace",
+    0.68
+   ]
+  ]
+ },
+ {
+  "image": "img_057.jpg",
+  "app_s": 0.363,
+  "ext_s": 0.362,
+  "detector_s": 0.061,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "top",
+    0.86
+   ]
+  ]
+ },
+ {
+  "image": "img_058.jpg",
+  "app_s": 0.266,
+  "ext_s": 0.257,
+  "detector_s": 0.061,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_059.jpg",
+  "app_s": 0.408,
+  "ext_s": 0.389,
+  "detector_s": 0.071,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.9
+   ]
+  ]
+ },
+ {
+  "image": "img_060.jpg",
+  "app_s": 0.39,
+  "ext_s": 0.596,
+  "detector_s": 0.072,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.82
+   ],
+   [
+    "eyewear",
+    0.63
+   ]
+  ]
+ },
+ {
+  "image": "img_061.jpg",
+  "app_s": 0.267,
+  "ext_s": 0.25,
+  "detector_s": 0.06,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_062.jpg",
+  "app_s": 0.479,
+  "ext_s": 0.671,
+  "detector_s": 0.065,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    "샌들/슬리퍼"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "shoes",
+    0.85
+   ],
+   [
+    "shoes",
+    0.77
+   ]
+  ]
+ },
+ {
+  "image": "img_063.jpg",
+  "app_s": 0.351,
+  "ext_s": 0.36,
+  "detector_s": 0.068,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.9
+   ]
+  ]
+ },
+ {
+  "image": "img_064.jpg",
+  "app_s": 0.453,
+  "ext_s": 0.456,
+  "detector_s": 0.067,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "eyewear",
+    "안경/선글라스"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.88
+   ]
+  ]
+ },
+ {
+  "image": "img_065.jpg",
+  "app_s": 0.461,
+  "ext_s": 0.476,
+  "detector_s": 0.065,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "bag",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "bag",
+    0.9
+   ]
+  ]
+ },
+ {
+  "image": "img_066.jpg",
+  "app_s": 0.448,
+  "ext_s": 0.422,
+  "detector_s": 0.065,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.82
+   ],
+   [
+    "top",
+    0.62
+   ]
+  ]
+ },
+ {
+  "image": "img_067.jpg",
+  "app_s": 0.336,
+  "ext_s": 0.358,
+  "detector_s": 0.06,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "top",
+    0.84
+   ]
+  ]
+ },
+ {
+  "image": "img_068.jpg",
+  "app_s": 0.504,
+  "ext_s": 0.685,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "glove",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "glove",
+    0.66
+   ],
+   [
+    "glove",
+    0.61
+   ]
+  ]
+ },
+ {
+  "image": "img_069.jpg",
+  "app_s": 0.363,
+  "ext_s": 0.787,
+  "detector_s": 0.07,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 7,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.92
+   ],
+   [
+    "shoes",
+    0.83
+   ],
+   [
+    "shoes",
+    0.83
+   ]
+  ]
+ },
+ {
+  "image": "img_070.jpg",
+  "app_s": 0.504,
+  "ext_s": 0.86,
+  "detector_s": 0.069,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 8,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    "샌들/슬리퍼"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "shoes",
+    0.77
+   ],
+   [
+    "shoes",
+    0.65
+   ],
+   [
+    "shoes",
+    0.52
+   ]
+  ]
+ },
+ {
+  "image": "img_071.jpg",
+  "app_s": 0.471,
+  "ext_s": 0.646,
+  "detector_s": 0.067,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    "구두"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "shoes",
+    0.89
+   ],
+   [
+    "shoes",
+    0.88
+   ]
+  ]
+ },
+ {
+  "image": "img_072.jpg",
+  "app_s": 0.566,
+  "ext_s": 0.55,
+  "detector_s": 0.066,
+  "clip_calls_app": 5,
+  "clip_calls_ext": 5,
+  "events_app": [
+   [
+    "프레임이 일반 물체로 판단되어 옷 전부 버림",
+    [
+     "bottom"
+    ],
+    1.0
+   ],
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    "부츠"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "bottom",
+    0.86
+   ],
+   [
+    "shoes",
+    0.58
+   ]
+  ]
+ },
+ {
+  "image": "img_073.jpg",
+  "app_s": 0.362,
+  "ext_s": 0.353,
+  "detector_s": 0.067,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.87
+   ]
+  ]
+ },
+ {
+  "image": "img_074.jpg",
+  "app_s": 0.287,
+  "ext_s": 0.262,
+  "detector_s": 0.073,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_075.jpg",
+  "app_s": 0.475,
+  "ext_s": 0.656,
+  "detector_s": 0.067,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "eyewear",
+    "안경/선글라스"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.9
+   ],
+   [
+    "eyewear",
+    0.56
+   ]
+  ]
+ },
+ {
+  "image": "img_076.jpg",
+  "app_s": 0.391,
+  "ext_s": 0.379,
+  "detector_s": 0.07,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "dress",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_077.jpg",
+  "app_s": 0.509,
+  "ext_s": 0.483,
+  "detector_s": 0.07,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "eyewear",
+    "안경/선글라스"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.57
+   ]
+  ]
+ },
+ {
+  "image": "img_078.jpg",
+  "app_s": 0.37,
+  "ext_s": 0.359,
+  "detector_s": 0.074,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.87
+   ],
+   [
+    "bottom",
+    0.73
+   ]
+  ]
+ },
+ {
+  "image": "img_079.jpg",
+  "app_s": 0.462,
+  "ext_s": 0.637,
+  "detector_s": 0.063,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "belt",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "belt",
+    0.74
+   ],
+   [
+    "eyewear",
+    0.64
+   ]
+  ]
+ },
+ {
+  "image": "img_080.jpg",
+  "app_s": 0.46,
+  "ext_s": 0.433,
+  "detector_s": 0.075,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "necklace",
+    "목도리/스카프"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "necklace",
+    0.65
+   ]
+  ]
+ },
+ {
+  "image": "img_081.jpg",
+  "app_s": 0.263,
+  "ext_s": 0.255,
+  "detector_s": 0.069,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_082.jpg",
+  "app_s": 0.444,
+  "ext_s": 0.451,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "watch",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "watch",
+    0.63
+   ]
+  ]
+ },
+ {
+  "image": "img_083.jpg",
+  "app_s": 0.377,
+  "ext_s": 0.354,
+  "detector_s": 0.063,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.71
+   ],
+   [
+    "outer",
+    0.55
+   ]
+  ]
+ },
+ {
+  "image": "img_084.jpg",
+  "app_s": 0.432,
+  "ext_s": 0.656,
+  "detector_s": 0.068,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "watch",
+    "시계"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "watch",
+    0.95
+   ],
+   [
+    "watch",
+    0.74
+   ]
+  ]
+ },
+ {
+  "image": "img_085.jpg",
+  "app_s": 0.462,
+  "ext_s": 0.8,
+  "detector_s": 0.063,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 8,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.88
+   ],
+   [
+    "hat",
+    0.76
+   ],
+   [
+    "eyewear",
+    0.58
+   ]
+  ]
+ },
+ {
+  "image": "img_086.jpg",
+  "app_s": 0.351,
+  "ext_s": 0.342,
+  "detector_s": 0.064,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.86
+   ],
+   [
+    "bottom",
+    0.8
+   ]
+  ]
+ },
+ {
+  "image": "img_087.jpg",
+  "app_s": 0.404,
+  "ext_s": 1.235,
+  "detector_s": 0.065,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 12,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    "구두"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "shoes",
+    0.9
+   ],
+   [
+    "shoes",
+    0.9
+   ],
+   [
+    "shoes",
+    0.87
+   ],
+   [
+    "shoes",
+    0.87
+   ],
+   [
+    "shoes",
+    0.76
+   ]
+  ]
+ },
+ {
+  "image": "img_088.jpg",
+  "app_s": 0.472,
+  "ext_s": 0.665,
+  "detector_s": 0.07,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "watch",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "watch",
+    0.94
+   ],
+   [
+    "watch",
+    0.93
+   ]
+  ]
+ },
+ {
+  "image": "img_089.jpg",
+  "app_s": 0.266,
+  "ext_s": 0.259,
+  "detector_s": 0.068,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_090.jpg",
+  "app_s": 0.263,
+  "ext_s": 0.266,
+  "detector_s": 0.067,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_091.jpg",
+  "app_s": 0.458,
+  "ext_s": 0.437,
+  "detector_s": 0.068,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.89
+   ]
+  ]
+ },
+ {
+  "image": "img_092.jpg",
+  "app_s": 0.43,
+  "ext_s": 0.629,
+  "detector_s": 0.071,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.6
+   ],
+   [
+    "bottom",
+    0.6
+   ],
+   [
+    "shoes",
+    0.52
+   ]
+  ]
+ },
+ {
+  "image": "img_093.jpg",
+  "app_s": 0.268,
+  "ext_s": 0.265,
+  "detector_s": 0.069,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_094.jpg",
+  "app_s": 0.45,
+  "ext_s": 0.883,
+  "detector_s": 0.07,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 8,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "shoes",
+    0.82
+   ],
+   [
+    "bottom",
+    0.79
+   ],
+   [
+    "shoes",
+    0.73
+   ],
+   [
+    "top",
+    0.67
+   ]
+  ]
+ },
+ {
+  "image": "img_095.jpg",
+  "app_s": 0.354,
+  "ext_s": 0.902,
+  "detector_s": 0.064,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 9,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "dress",
+    0.74
+   ],
+   [
+    "shoes",
+    0.56
+   ],
+   [
+    "shoes",
+    0.56
+   ],
+   [
+    "shoes",
+    0.56
+   ]
+  ]
+ },
+ {
+  "image": "img_096.jpg",
+  "app_s": 0.285,
+  "ext_s": 0.275,
+  "detector_s": 0.073,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_097.jpg",
+  "app_s": 0.454,
+  "ext_s": 0.716,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "belt",
+    "시계"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "belt",
+    0.84
+   ],
+   [
+    "watch",
+    0.54
+   ]
+  ]
+ },
+ {
+  "image": "img_098.jpg",
+  "app_s": 0.522,
+  "ext_s": 0.462,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "glove",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "glove",
+    0.7
+   ]
+  ]
+ },
+ {
+  "image": "img_099.jpg",
+  "app_s": 0.373,
+  "ext_s": 0.958,
+  "detector_s": 0.07,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 9,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "dress",
+    0.75
+   ],
+   [
+    "dress",
+    0.7
+   ],
+   [
+    "hat",
+    0.65
+   ],
+   [
+    "dress",
+    0.58
+   ],
+   [
+    "hat",
+    0.55
+   ],
+   [
+    "hat",
+    0.54
+   ],
+   [
+    "dress",
+    0.52
+   ]
+  ]
+ },
+ {
+  "image": "img_100.jpg",
+  "app_s": 0.46,
+  "ext_s": 0.488,
+  "detector_s": 0.065,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    "부츠"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "shoes",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_101.jpg",
+  "app_s": 0.506,
+  "ext_s": 0.474,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "shoes",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "shoes",
+    0.56
+   ]
+  ]
+ },
+ {
+  "image": "img_102.jpg",
+  "app_s": 0.555,
+  "ext_s": 0.568,
+  "detector_s": 0.07,
+  "clip_calls_app": 5,
+  "clip_calls_ext": 5,
+  "events_app": [
+   [
+    "프레임이 일반 물체로 판단되어 옷 전부 버림",
+    [
+     "bottom"
+    ],
+    1.0
+   ],
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.67
+   ],
+   [
+    "bottom",
+    0.67
+   ]
+  ]
+ },
+ {
+  "image": "img_103.jpg",
+  "app_s": 0.458,
+  "ext_s": 0.44,
+  "detector_s": 0.062,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "scarf",
+    "목도리/스카프"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "scarf",
+    0.85
+   ]
+  ]
+ },
+ {
+  "image": "img_104.jpg",
+  "app_s": 0.263,
+  "ext_s": 0.24,
+  "detector_s": 0.065,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_105.jpg",
+  "app_s": 0.358,
+  "ext_s": 0.574,
+  "detector_s": 0.067,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bag",
+    0.84
+   ],
+   [
+    "bottom",
+    0.61
+   ]
+  ]
+ },
+ {
+  "image": "img_106.jpg",
+  "app_s": 0.452,
+  "ext_s": 0.452,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.91
+   ]
+  ]
+ },
+ {
+  "image": "img_107.jpg",
+  "app_s": 0.395,
+  "ext_s": 0.527,
+  "detector_s": 0.069,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.73
+   ],
+   [
+    "bag",
+    0.51
+   ]
+  ]
+ },
+ {
+  "image": "img_108.jpg",
+  "app_s": 0.491,
+  "ext_s": 0.459,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_109.jpg",
+  "app_s": 0.462,
+  "ext_s": 0.461,
+  "detector_s": 0.067,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_110.jpg",
+  "app_s": 0.47,
+  "ext_s": 0.452,
+  "detector_s": 0.064,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.92
+   ]
+  ]
+ },
+ {
+  "image": "img_111.jpg",
+  "app_s": 0.225,
+  "ext_s": 0.255,
+  "detector_s": 0.06,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ },
+ {
+  "image": "img_112.jpg",
+  "app_s": 0.49,
+  "ext_s": 0.462,
+  "detector_s": 0.069,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "necklace",
+    "목걸이"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "necklace",
+    0.89
+   ]
+  ]
+ },
+ {
+  "image": "img_113.jpg",
+  "app_s": 0.476,
+  "ext_s": 0.468,
+  "detector_s": 0.069,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "eyewear",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "eyewear",
+    0.82
+   ]
+  ]
+ },
+ {
+  "image": "img_114.jpg",
+  "app_s": 0.373,
+  "ext_s": 0.372,
+  "detector_s": 0.07,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 3,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "bottom",
+    0.58
+   ]
+  ]
+ },
+ {
+  "image": "img_115.jpg",
+  "app_s": 0.476,
+  "ext_s": 0.461,
+  "detector_s": 0.068,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "hat",
+    "모자"
+   ]
+  ],
+  "v3_dets": [
+   [
+    "hat",
+    0.94
+   ]
+  ]
+ },
+ {
+  "image": "img_116.jpg",
+  "app_s": 0.353,
+  "ext_s": 0.745,
+  "detector_s": 0.067,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 7,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "shoes",
+    0.86
+   ],
+   [
+    "shoes",
+    0.85
+   ],
+   [
+    "bottom",
+    0.79
+   ]
+  ]
+ },
+ {
+  "image": "img_117.jpg",
+  "app_s": 0.48,
+  "ext_s": 0.507,
+  "detector_s": 0.074,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 4,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "outer",
+    0.83
+   ],
+   [
+    "bottom",
+    0.68
+   ]
+  ]
+ },
+ {
+  "image": "img_118.jpg",
+  "app_s": 0.487,
+  "ext_s": 0.68,
+  "detector_s": 0.066,
+  "clip_calls_app": 4,
+  "clip_calls_ext": 6,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "glove",
+    null
+   ]
+  ],
+  "v3_dets": [
+   [
+    "glove",
+    0.65
+   ],
+   [
+    "scarf",
+    0.53
+   ]
+  ]
+ },
+ {
+  "image": "img_119.jpg",
+  "app_s": 0.359,
+  "ext_s": 0.558,
+  "detector_s": 0.066,
+  "clip_calls_app": 3,
+  "clip_calls_ext": 5,
+  "events_app": [],
+  "v3_dets": [
+   [
+    "dress",
+    0.81
+   ],
+   [
+    "dress",
+    0.7
+   ],
+   [
+    "shoes",
+    0.5
+   ]
+  ]
+ },
+ {
+  "image": "img_120.jpg",
+  "app_s": 0.29,
+  "ext_s": 0.265,
+  "detector_s": 0.068,
+  "clip_calls_app": 2,
+  "clip_calls_ext": 2,
+  "events_app": [
+   [
+    "옷이 없어서 소품 판정",
+    "박스없음(프레임 전체)",
+    null
+   ]
+  ],
+  "v3_dets": []
+ }
+]

@@ -1,0 +1,602 @@
+[
+ {
+  "image": "img_001.jpg",
+  "seconds": 8.98,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\n  \\\"top\\\",\\n  \\\"bottom\\\",\\n  \\\"shoes\\\"\\n]\"}]}"
+ },
+ {
+  "image": "img_002.jpg",
+  "seconds": 8.14,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"dress\\\"]\"}]}"
+ },
+ {
+  "image": "img_003.jpg",
+  "seconds": 8.34,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_004.jpg",
+  "seconds": 8.27,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"outer\\\"]\"}]}"
+ },
+ {
+  "image": "img_005.jpg",
+  "seconds": 8.41,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"shoes\\\", \\\"watch\\\"]\"}]}"
+ },
+ {
+  "image": "img_006.jpg",
+  "seconds": 9.02,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"hat\\\",\\n  \\\"watch\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_007.jpg",
+  "seconds": 8.23,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_008.jpg",
+  "seconds": 8.1,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_009.jpg",
+  "seconds": 7.9,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"outer\\\"]\"}]}"
+ },
+ {
+  "image": "img_010.jpg",
+  "seconds": 7.89,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_011.jpg",
+  "seconds": 7.99,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_012.jpg",
+  "seconds": 10.73,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"outer\\\",\\n  \\\"bottom\\\",\\n  \\\"shoes\\\",\\n  \\\"bag\\\",\\n  \\\"hat\\\",\\n  \\\"scarf\\\",\\n  \\\"glove\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_013.jpg",
+  "seconds": 8.05,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_014.jpg",
+  "seconds": 7.9,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_015.jpg",
+  "seconds": 7.86,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_016.jpg",
+  "seconds": 7.91,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"glove\\\"]\"}]}"
+ },
+ {
+  "image": "img_017.jpg",
+  "seconds": 8.35,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"glove\\\", \\\"cap\\\"]\"}]}"
+ },
+ {
+  "image": "img_018.jpg",
+  "seconds": 7.99,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"glove\\\"]\"}]}"
+ },
+ {
+  "image": "img_019.jpg",
+  "seconds": 7.84,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"watch\\\"]\"}]}"
+ },
+ {
+  "image": "img_020.jpg",
+  "seconds": 8.31,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\", \\\"shoes\\\", \\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_021.jpg",
+  "seconds": 7.87,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_022.jpg",
+  "seconds": 8.82,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"eyewear\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_023.jpg",
+  "seconds": 8.77,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"eyewear\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_024.jpg",
+  "seconds": 8.33,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"belt\\\", \\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_025.jpg",
+  "seconds": 8.09,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"outer\\\", \\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_026.jpg",
+  "seconds": 8.56,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\", \\\"belt\\\", \\\"shoes\\\", \\\"bag\\\"]\"}]}"
+ },
+ {
+  "image": "img_027.jpg",
+  "seconds": 9.28,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"hat\\\",\\n  \\\"belt\\\",\\n  \\\"glove\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_028.jpg",
+  "seconds": 8.0,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"watch\\\"]\"}]}"
+ },
+ {
+  "image": "img_029.jpg",
+  "seconds": 8.5,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\", \\\"belt\\\"]\"}]}"
+ },
+ {
+  "image": "img_030.jpg",
+  "seconds": 8.33,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"outer\\\", \\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_031.jpg",
+  "seconds": 8.32,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"outer\\\", \\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_032.jpg",
+  "seconds": 8.19,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_033.jpg",
+  "seconds": 8.05,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"glove\\\"]\"}]}"
+ },
+ {
+  "image": "img_034.jpg",
+  "seconds": 8.02,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_035.jpg",
+  "seconds": 8.2,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\", \\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_036.jpg",
+  "seconds": 8.02,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_037.jpg",
+  "seconds": 8.09,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"dress\\\", \\\"necklace\\\"]\"}]}"
+ },
+ {
+  "image": "img_038.jpg",
+  "seconds": 7.84,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_039.jpg",
+  "seconds": 7.99,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"outer\\\"]\"}]}"
+ },
+ {
+  "image": "img_040.jpg",
+  "seconds": 7.92,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"scarf\\\"]\"}]}"
+ },
+ {
+  "image": "img_041.jpg",
+  "seconds": 8.22,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"vest\\\", \\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_042.jpg",
+  "seconds": 8.26,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"dress\\\", \\\"necklace\\\"]\"}]}"
+ },
+ {
+  "image": "img_043.jpg",
+  "seconds": 8.35,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\", \\\"belt\\\", \\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_044.jpg",
+  "seconds": 7.75,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_045.jpg",
+  "seconds": 7.8,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_046.jpg",
+  "seconds": 7.98,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"dress\\\", \\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_047.jpg",
+  "seconds": 8.01,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_048.jpg",
+  "seconds": 9.09,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"hat\\\",\\n  \\\"vest\\\",\\n  \\\"shirt\\\",\\n  \\\"pants\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_049.jpg",
+  "seconds": 8.04,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hat\\\", \\\"necklace\\\"]\"}]}"
+ },
+ {
+  "image": "img_050.jpg",
+  "seconds": 7.73,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_051.jpg",
+  "seconds": 8.16,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_052.jpg",
+  "seconds": 7.69,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_053.jpg",
+  "seconds": 8.08,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"glove\\\"]\"}]}"
+ },
+ {
+  "image": "img_054.jpg",
+  "seconds": 8.23,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"outer\\\"]\"}]}"
+ },
+ {
+  "image": "img_055.jpg",
+  "seconds": 7.71,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_056.jpg",
+  "seconds": 7.82,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_057.jpg",
+  "seconds": 8.16,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\"]\"}]}"
+ },
+ {
+  "image": "img_058.jpg",
+  "seconds": 8.39,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_059.jpg",
+  "seconds": 8.19,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"outer\\\"]\"}]}"
+ },
+ {
+  "image": "img_060.jpg",
+  "seconds": 8.61,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"outer\\\",\\n  \\\"eyewear\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_061.jpg",
+  "seconds": 7.64,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_062.jpg",
+  "seconds": 7.8,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_063.jpg",
+  "seconds": 7.82,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_064.jpg",
+  "seconds": 8.13,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_065.jpg",
+  "seconds": 7.96,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\"]\"}]}"
+ },
+ {
+  "image": "img_066.jpg",
+  "seconds": 8.87,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"outer\\\", \\\"bottom\\\", \\\"shoes\\\", \\\"belt\\\"]\"}]}"
+ },
+ {
+  "image": "img_067.jpg",
+  "seconds": 7.89,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\"]\"}]}"
+ },
+ {
+  "image": "img_068.jpg",
+  "seconds": 8.06,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_069.jpg",
+  "seconds": 8.42,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\", \\\"shoes\\\", \\\"belt\\\"]\"}]}"
+ },
+ {
+  "image": "img_070.jpg",
+  "seconds": 8.26,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"bottom\\\", \\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_071.jpg",
+  "seconds": 7.98,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_072.jpg",
+  "seconds": 9.02,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"bottom\\\",\\n  \\\"shoes\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_073.jpg",
+  "seconds": 8.07,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_074.jpg",
+  "seconds": 7.85,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_075.jpg",
+  "seconds": 9.09,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"outer\\\",\\n  \\\"eyewear\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_076.jpg",
+  "seconds": 8.32,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"dress\\\", \\\"necklace\\\", \\\"glove\\\"]\"}]}"
+ },
+ {
+  "image": "img_077.jpg",
+  "seconds": 8.3,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_078.jpg",
+  "seconds": 7.92,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_079.jpg",
+  "seconds": 8.04,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_080.jpg",
+  "seconds": 7.84,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"necklace\\\"]\"}]}"
+ },
+ {
+  "image": "img_081.jpg",
+  "seconds": 7.93,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_082.jpg",
+  "seconds": 7.91,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_083.jpg",
+  "seconds": 8.21,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hoodie\\\"]\"}]}"
+ },
+ {
+  "image": "img_084.jpg",
+  "seconds": 7.74,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"watch\\\"]\"}]}"
+ },
+ {
+  "image": "img_085.jpg",
+  "seconds": 9.35,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"hat\\\",\\n  \\\"eyewear\\\",\\n  \\\"necklace\\\",\\n  \\\"watch\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_086.jpg",
+  "seconds": 7.67,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_087.jpg",
+  "seconds": 7.82,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_088.jpg",
+  "seconds": 7.62,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_089.jpg",
+  "seconds": 7.6,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_090.jpg",
+  "seconds": 7.56,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_091.jpg",
+  "seconds": 9.06,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"bottom\\\",\\n  \\\"hat\\\",\\n  \\\"belt\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_092.jpg",
+  "seconds": 8.08,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"outer\\\", \\\"shoes\\\", \\\"belt\\\"]\"}]}"
+ },
+ {
+  "image": "img_093.jpg",
+  "seconds": 7.49,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_094.jpg",
+  "seconds": 7.7,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\", \\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_095.jpg",
+  "seconds": 7.56,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"dress\\\", \\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_096.jpg",
+  "seconds": 7.47,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_097.jpg",
+  "seconds": 7.54,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"watch\\\"]\"}]}"
+ },
+ {
+  "image": "img_098.jpg",
+  "seconds": 7.44,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"watch\\\"]\"}]}"
+ },
+ {
+  "image": "img_099.jpg",
+  "seconds": 7.58,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_100.jpg",
+  "seconds": 7.56,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"shoes\\\"]\"}]}"
+ },
+ {
+  "image": "img_101.jpg",
+  "seconds": 7.46,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_102.jpg",
+  "seconds": 8.31,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"bottom\\\",\\n  \\\"hat\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_103.jpg",
+  "seconds": 7.62,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"scarf\\\", \\\"top\\\"]\"}]}"
+ },
+ {
+  "image": "img_104.jpg",
+  "seconds": 7.42,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_105.jpg",
+  "seconds": 8.39,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"top\\\",\\n  \\\"bottom\\\",\\n  \\\"bag\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_106.jpg",
+  "seconds": 7.81,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"scarf\\\"]\"}]}"
+ },
+ {
+  "image": "img_107.jpg",
+  "seconds": 8.05,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bag\\\", \\\"watch\\\"]\"}]}"
+ },
+ {
+  "image": "img_108.jpg",
+  "seconds": 7.94,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hat\\\", \\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_109.jpg",
+  "seconds": 7.46,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_110.jpg",
+  "seconds": 7.43,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_111.jpg",
+  "seconds": 7.63,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ },
+ {
+  "image": "img_112.jpg",
+  "seconds": 7.94,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"necklace\\\"]\"}]}"
+ },
+ {
+  "image": "img_113.jpg",
+  "seconds": 7.8,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"eyewear\\\"]\"}]}"
+ },
+ {
+  "image": "img_114.jpg",
+  "seconds": 7.72,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_115.jpg",
+  "seconds": 7.6,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"hat\\\"]\"}]}"
+ },
+ {
+  "image": "img_116.jpg",
+  "seconds": 8.22,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"top\\\", \\\"outer\\\", \\\"bottom\\\", \\\"shoes\\\", \\\"necklace\\\"]\"}]}"
+ },
+ {
+  "image": "img_117.jpg",
+  "seconds": 8.48,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"outer\\\",\\n  \\\"top\\\",\\n  \\\"bottom\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_118.jpg",
+  "seconds": 7.82,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[\\\"bottom\\\"]\"}]}"
+ },
+ {
+  "image": "img_119.jpg",
+  "seconds": 9.27,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"```json\\n[\\n  \\\"outer\\\",\\n  \\\"bottom\\\",\\n  \\\"shoes\\\",\\n  \\\"belt\\\",\\n  \\\"necklace\\\"\\n]\\n```\"}]}"
+ },
+ {
+  "image": "img_120.jpg",
+  "seconds": 7.5,
+  "reply": "{\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"[]\"}]}"
+ }
+]

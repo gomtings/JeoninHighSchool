@@ -1,0 +1,120 @@
+img_001 none
+img_002 dress
+img_003 eyewear top
+img_004 outer top
+img_005 shoes
+img_006 hat top bottom
+img_007 eyewear top
+img_008 eyewear outer
+img_009 outer bottom
+img_010 none
+img_011 none
+img_012 hat scarf outer bottom shoes glove
+img_013 none
+img_014 hat top
+img_015 bottom
+img_016 glove
+img_017 glove top bottom belt
+img_018 glove
+img_019 none
+img_020 hat top bottom dress shoes
+img_021 none
+img_022 eyewear top
+img_023 eyewear top
+img_024 top bottom belt shoes
+img_025 outer
+img_026 top bottom shoes belt bag
+img_027 hat top bottom belt glove
+img_028 watch
+img_029 top bottom belt
+img_030 eyewear outer top
+img_031 outer top bottom
+img_032 none
+img_033 glove top
+img_034 none
+img_035 top bottom shoes
+img_036 none
+img_037 dress
+img_038 hat outer top
+img_039 outer top
+img_040 scarf
+img_041 hat top outer
+img_042 dress
+img_043 top bottom belt shoes
+img_044 none
+img_045 none
+img_046 dress shoes
+img_047 top bottom
+img_048 hat top outer bottom scarf
+img_049 hat necklace
+img_050 none
+img_051 top bottom
+img_052 none
+img_053 glove
+img_054 outer top
+img_055 none
+img_056 none
+img_057 outer top
+img_058 none
+img_059 outer
+img_060 eyewear outer top
+img_061 none
+img_062 shoes
+img_063 bottom
+img_064 eyewear top
+img_065 dress
+img_066 top bottom shoes
+img_067 top
+img_068 none
+img_069 top bottom belt shoes
+img_070 shoes bottom
+img_071 shoes
+img_072 top bottom
+img_073 bottom
+img_074 none
+img_075 eyewear outer top
+img_076 dress necklace
+img_077 eyewear top
+img_078 bottom
+img_079 none
+img_080 scarf
+img_081 none
+img_082 none
+img_083 top
+img_084 watch
+img_085 hat eyewear top necklace watch
+img_086 bottom
+img_087 shoes
+img_088 none
+img_089 none
+img_090 none
+img_091 hat top bottom belt
+img_092 outer shoes
+img_093 none
+img_094 top bottom shoes
+img_095 dress shoes
+img_096 none
+img_097 watch
+img_098 watch
+img_099 hat top
+img_100 shoes
+img_101 none
+img_102 hat top bottom
+img_103 scarf top
+img_104 none
+img_105 bag top bottom
+img_106 hat top
+img_107 top bag watch
+img_108 hat eyewear necklace outer
+img_109 hat top
+img_110 hat
+img_111 none
+img_112 none
+img_113 eyewear top
+img_114 none
+img_115 hat top
+img_116 top bottom shoes
+img_117 outer top bottom
+img_118 bottom
+img_119 hat outer dress shoes
+img_120 none
