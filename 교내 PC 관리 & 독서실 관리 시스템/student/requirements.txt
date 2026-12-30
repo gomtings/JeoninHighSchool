@@ -1,0 +1,3 @@
+# Keep this file ASCII-only: pip on Korean Windows reads it as cp949 and fails on UTF-8 Korean text.
+psutil>=5.9
+pytest>=8

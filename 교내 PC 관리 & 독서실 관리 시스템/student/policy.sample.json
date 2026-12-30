@@ -1,0 +1,8 @@
+{
+  "blacklist_processes": ["notepad.exe", "game.exe"],
+  "blocked_sites": ["example-game.com"],
+  "schedule": [
+    {"days": [0, 1, 2, 3, 4], "start": "09:00", "end": "15:30"},
+    {"days": [0, 1, 2, 3, 4], "start": "19:00", "end": "22:00"}
+  ]
+}

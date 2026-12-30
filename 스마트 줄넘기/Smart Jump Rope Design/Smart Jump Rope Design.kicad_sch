@@ -1,0 +1,5340 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid 5b5f420c-0a42-411a-959e-3f3ce3a4901c)
+	(paper "A3")
+	(title_block
+		(title "Smart Jump Rope & BLE Gateway Module")
+		(date "2026-12-15")
+		(rev "1.0")
+		(company "JeoninHighSchool")
+		(comment 1 "ESP32-C3-MINI-1 + ICM-42670-P (SPI) + DRV5032FA + TP4054")
+	)
+	(lib_symbols
+	(symbol "Smart_Jump_Rope:ESP32-C3-MINI-1"
+		(pin_names (offset 1.016))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U" (at -15.24 21.59 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "ESP32-C3-MINI-1U" (at 15.24 21.59 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Smart_Jump_Rope:ESP32-C3-MINI-1U" (at 0 -27.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "ESP32-C3-MINI-1_0_1"
+			(rectangle (start -15.24 20.32) (end 15.24 -20.32)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+		)
+		(symbol "ESP32-C3-MINI-1_1_1"
+			(pin power_in line (at -20.32 15.24 0) (length 5.08)
+				(name "3V3" (effects (font (size 1.27 1.27))))
+				(number "3" (effects (font (size 1.27 1.27))))
+			)
+			(pin input line (at -20.32 12.7 0) (length 5.08)
+				(name "EN" (effects (font (size 1.27 1.27))))
+				(number "8" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 10.16 0) (length 5.08)
+				(name "IO0" (effects (font (size 1.27 1.27))))
+				(number "12" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 7.62 0) (length 5.08)
+				(name "IO1" (effects (font (size 1.27 1.27))))
+				(number "13" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 5.08 0) (length 5.08)
+				(name "IO2" (effects (font (size 1.27 1.27))))
+				(number "5" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 2.54 0) (length 5.08)
+				(name "IO3" (effects (font (size 1.27 1.27))))
+				(number "6" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 0.0 0) (length 5.08)
+				(name "IO4" (effects (font (size 1.27 1.27))))
+				(number "18" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 -2.54 0) (length 5.08)
+				(name "IO5" (effects (font (size 1.27 1.27))))
+				(number "19" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 -5.08 0) (length 5.08)
+				(name "IO6" (effects (font (size 1.27 1.27))))
+				(number "20" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 -7.62 0) (length 5.08)
+				(name "IO7" (effects (font (size 1.27 1.27))))
+				(number "21" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 -10.16 0) (length 5.08)
+				(name "IO8" (effects (font (size 1.27 1.27))))
+				(number "22" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 -12.7 0) (length 5.08)
+				(name "IO9" (effects (font (size 1.27 1.27))))
+				(number "23" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at -20.32 -15.24 0) (length 5.08)
+				(name "IO10" (effects (font (size 1.27 1.27))))
+				(number "16" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at 20.32 15.24 180) (length 5.08)
+				(name "IO18/USB_D-" (effects (font (size 1.27 1.27))))
+				(number "26" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at 20.32 12.7 180) (length 5.08)
+				(name "IO19/USB_D+" (effects (font (size 1.27 1.27))))
+				(number "27" (effects (font (size 1.27 1.27))))
+			)
+			(pin input line (at 20.32 10.16 180) (length 5.08)
+				(name "RXD0" (effects (font (size 1.27 1.27))))
+				(number "30" (effects (font (size 1.27 1.27))))
+			)
+			(pin output line (at 20.32 7.62 180) (length 5.08)
+				(name "TXD0" (effects (font (size 1.27 1.27))))
+				(number "31" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "1" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "2" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "11" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "14" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "36" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "37" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "38" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "39" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "40" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "41" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "42" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "43" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "44" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "45" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "46" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "47" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "48" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "49" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "50" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "51" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "52" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at 0 -25.4 90) (length 5.08) (hide yes)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "53" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "4" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "7" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "9" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "10" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "15" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "17" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "24" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "25" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "28" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "29" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "32" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "33" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "34" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 20.32 -12.7 180) (length 5.08) (hide yes)
+				(name "NC" (effects (font (size 1.27 1.27))))
+				(number "35" (effects (font (size 1.27 1.27))))
+			)
+		)
+	)
+	(symbol "Smart_Jump_Rope:ICM-42670-P"
+		(pin_names (offset 1.016))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U" (at -10.16 13.97 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "ICM-42670-P" (at 10.16 13.97 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y" (at 0 -17.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://invensense.tdk.com/wp-content/uploads/2021/07/DS-000451-ICM-42670-P-v1.0.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "ICM-42670-P_0_1"
+			(rectangle (start -10.16 12.7) (end 10.16 -12.7)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+		)
+		(symbol "ICM-42670-P_1_1"
+			(pin power_in line (at -15.24 7.62 0) (length 5.08)
+				(name "VDD" (effects (font (size 1.27 1.27))))
+				(number "8" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at -15.24 5.08 0) (length 5.08)
+				(name "VDDIO" (effects (font (size 1.27 1.27))))
+				(number "5" (effects (font (size 1.27 1.27))))
+			)
+			(pin input line (at -15.24 0 0) (length 5.08)
+				(name "FSYNC" (effects (font (size 1.27 1.27))))
+				(number "7" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at -15.24 -7.62 0) (length 5.08)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "6" (effects (font (size 1.27 1.27))))
+			)
+			(pin input line (at 15.24 7.62 180) (length 5.08)
+				(name "AP_CS" (effects (font (size 1.27 1.27))))
+				(number "12" (effects (font (size 1.27 1.27))))
+			)
+			(pin input line (at 15.24 5.08 180) (length 5.08)
+				(name "AP_SCLK" (effects (font (size 1.27 1.27))))
+				(number "13" (effects (font (size 1.27 1.27))))
+			)
+			(pin bidirectional line (at 15.24 2.54 180) (length 5.08)
+				(name "AP_SDI" (effects (font (size 1.27 1.27))))
+				(number "14" (effects (font (size 1.27 1.27))))
+			)
+			(pin output line (at 15.24 0 180) (length 5.08)
+				(name "AP_SDO" (effects (font (size 1.27 1.27))))
+				(number "1" (effects (font (size 1.27 1.27))))
+			)
+			(pin output line (at 15.24 -5.08 180) (length 5.08)
+				(name "INT1" (effects (font (size 1.27 1.27))))
+				(number "4" (effects (font (size 1.27 1.27))))
+			)
+			(pin output line (at 15.24 -7.62 180) (length 5.08)
+				(name "INT2" (effects (font (size 1.27 1.27))))
+				(number "9" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 15.24 -10.16 180) (length 5.08) (hide yes)
+				(name "RESV" (effects (font (size 1.27 1.27))))
+				(number "2" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 15.24 -10.16 180) (length 5.08) (hide yes)
+				(name "RESV" (effects (font (size 1.27 1.27))))
+				(number "3" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 15.24 -10.16 180) (length 5.08) (hide yes)
+				(name "RESV" (effects (font (size 1.27 1.27))))
+				(number "10" (effects (font (size 1.27 1.27))))
+			)
+			(pin no_connect line (at 15.24 -10.16 180) (length 5.08) (hide yes)
+				(name "RESV" (effects (font (size 1.27 1.27))))
+				(number "11" (effects (font (size 1.27 1.27))))
+			)
+		)
+	)
+	(symbol "Smart_Jump_Rope:DRV5032FA"
+		(pin_names (offset 1.016))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "DRV5032FA" (at 7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 0 -8.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5032.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "DRV5032FA_0_1"
+			(rectangle (start -7.62 5.08) (end 7.62 -5.08)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+		)
+		(symbol "DRV5032FA_1_1"
+			(pin power_in line (at -12.7 2.54 0) (length 5.08)
+				(name "VCC" (effects (font (size 1.27 1.27))))
+				(number "2" (effects (font (size 1.27 1.27))))
+			)
+			(pin power_in line (at -12.7 -2.54 0) (length 5.08)
+				(name "GND" (effects (font (size 1.27 1.27))))
+				(number "1" (effects (font (size 1.27 1.27))))
+			)
+			(pin output line (at 12.7 0 180) (length 5.08)
+				(name "OUT" (effects (font (size 1.27 1.27))))
+				(number "3" (effects (font (size 1.27 1.27))))
+			)
+		)
+	)
+	(symbol "Smart_Jump_Rope:AP2112K-3.3"
+		(property "Reference" "U"
+			(at -5.08 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AP2112K-3.3"
+			(at 0 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 8.255 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "linear regulator ldo fixed positive"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23?5*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(embedded_fonts no)
+	
+		(symbol "AP2112K-3.3_0_1"
+			(rectangle
+				(start -5.08 4.445)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "AP2112K-3.3_1_1"
+			(pin power_in line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 0 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	(symbol "Smart_Jump_Rope:1N5819WS"
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N5819WS"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 0 -4.445 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/lcsc/2204281430_Guangdong-Hottech-1N5819WS_C191023.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "40V 600mV@1A 1A SOD-323 Schottky Barrier Diodes, SOD-323"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "D*SOD?323*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(embedded_fonts no)
+	
+		(symbol "1N5819WS_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "1N5819WS_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	(symbol "Smart_Jump_Rope:USBLC6-2SC6"
+		(property "Reference" "U"
+			(at 0.635 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "USBLC6-2SC6"
+			(at 0.635 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 1.27 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+			(at 1.27 -8.255 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "usb ethernet video"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(embedded_fonts no)
+	
+		(symbol "USBLC6-2SC6_0_0"
+			(circle
+				(center -1.524 0)
+				(radius 0.0001)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -0.508 2.032)
+				(radius 0.0001)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -0.508 -4.572)
+				(radius 0.0001)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0.508 2.032)
+				(radius 0.0001)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0.508 -4.572)
+				(radius 0.0001)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.524 -2.54)
+				(radius 0.0001)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "USBLC6-2SC6_0_1"
+			(polyline
+				(pts
+					(xy -2.54 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -2.54) (xy 2.54 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 0.508) (xy -1.016 0.508) (xy -1.524 1.524) (xy -2.032 0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -3.048) (xy -1.016 -3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.016 1.524) (xy -2.032 1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.016 -4.064) (xy -2.032 -4.064) (xy -1.524 -3.048) (xy -1.016 -4.064)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 -1.143) (xy -0.508 -0.762) (xy 0.508 -0.762)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy -0.508 2.032) (xy 0.508 2.032) (xy 0 1.524) (xy 0 -4.064) (xy -0.508 -4.572) (xy 0.508 -4.572)
+					(xy 0 -5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.508 -1.778) (xy -0.508 -1.778) (xy 0 -0.762) (xy 0.508 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 1.524) (xy 2.032 1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 -3.048) (xy 2.032 -3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.032 0.508) (xy 1.016 0.508) (xy 1.524 1.524) (xy 2.032 0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.032 -4.064) (xy 1.016 -4.064) (xy 1.524 -3.048) (xy 2.032 -4.064)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "USBLC6-2SC6_1_1"
+			(rectangle
+				(start -2.54 2.794)
+				(end 2.54 -5.334)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.508 2.032) (xy -1.524 2.032) (xy -1.524 -4.572) (xy -0.508 -4.572)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.508 -4.572) (xy 1.524 -4.572) (xy 1.524 2.032) (xy 0.508 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "I/O1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 2.54)
+				(name "I/O2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -2.54 180)
+				(length 2.54)
+				(name "I/O2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "I/O1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	(symbol "Smart_Jump_Rope:AO3400A"
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 5.08 -1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+			(at 5.08 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "N-Channel MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(embedded_fonts no)
+	
+		(symbol "AO3400A_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AO3400A_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "LED:WS2812B-2020"
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 5.08 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "WS2812B-2020"
+			(at 1.27 -5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
+			(at 1.27 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf"
+			(at 2.54 -9.525 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "RGB LED NeoPixel Nano addressable"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED*WS2812*-2020_PLCC4*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "WS2812B-2020_0_0"
+			(text "RGB"
+				(at 2.286 -4.191 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+		)
+		(symbol "WS2812B-2020_0_1"
+			(polyline
+				(pts
+					(xy 1.27 -2.54) (xy 1.778 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -3.556) (xy 1.778 -3.556)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 -1.524) (xy 1.27 -2.54) (xy 1.27 -2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 -2.54) (xy 1.27 -3.556) (xy 1.27 -3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.683 -1.016) (xy 3.683 -3.556) (xy 3.683 -4.064)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.699 -1.524) (xy 2.667 -1.524) (xy 3.683 -3.556) (xy 4.699 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.699 -3.556) (xy 2.667 -3.556)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 5.08 5.08)
+				(end -5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "WS2812B-2020_1_1"
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "DOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "DIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 7.62 270)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 22.225 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB_C_Receptacle_USB2.0_16P"
+			(at 0 19.685 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 3.81 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+			(at 3.81 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "usb universal serial bus type-C USB2.0"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "USB*C*Receptacle*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "USB_C_Receptacle_USB2.0_16P_0_0"
+			(rectangle
+				(start -0.254 -17.78)
+				(end 0.254 -16.764)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 15.494)
+				(end 9.144 14.986)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 10.414)
+				(end 9.144 9.906)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 7.874)
+				(end 9.144 7.366)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 2.794)
+				(end 9.144 2.286)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 0.254)
+				(end 9.144 -0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 -2.286)
+				(end 9.144 -2.794)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 -4.826)
+				(end 9.144 -5.334)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 -12.446)
+				(end 9.144 -12.954)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 10.16 -14.986)
+				(end 9.144 -15.494)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "USB_C_Receptacle_USB2.0_16P_0_1"
+			(rectangle
+				(start -10.16 17.78)
+				(end 10.16 -17.78)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.89 -3.81) (xy -8.89 3.81)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -7.62 -3.81)
+				(end -6.35 3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(arc
+				(start -7.62 3.81)
+				(mid -6.985 4.4423)
+				(end -6.35 3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -7.62 3.81)
+				(mid -6.985 4.4423)
+				(end -6.35 3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(arc
+				(start -8.89 3.81)
+				(mid -6.985 5.7067)
+				(end -5.08 3.81)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -5.08 -3.81)
+				(mid -6.985 -5.7067)
+				(end -8.89 -3.81)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -6.35 -3.81)
+				(mid -6.985 -4.4423)
+				(end -7.62 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -6.35 -3.81)
+				(mid -6.985 -4.4423)
+				(end -7.62 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 3.81) (xy -5.08 -3.81)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -2.54 1.143)
+				(radius 0.635)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 4.318) (xy 0 6.858) (xy 1.27 4.318) (xy -1.27 4.318)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -2.032) (xy 2.54 0.508) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -3.302) (xy -2.54 -0.762) (xy -2.54 0.508)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -5.842) (xy 0 4.318)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -5.842)
+				(radius 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start 1.905 1.778)
+				(end 3.175 3.048)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "USB_C_Receptacle_USB2.0_16P_1_1"
+			(pin passive line
+				(at 0 -22.86 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 15.24 180)
+				(length 5.08)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 10.16 180)
+				(length 5.08)
+				(name "CC1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 -2.54 180)
+				(length 5.08)
+				(name "D+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 2.54 180)
+				(length 5.08)
+				(name "D-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 -12.7 180)
+				(length 5.08)
+				(name "SBU1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 15.24 180)
+				(length 5.08)
+				(hide yes)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -22.86 90)
+				(length 5.08)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -22.86 90)
+				(length 5.08)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 15.24 180)
+				(length 5.08)
+				(hide yes)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 7.62 180)
+				(length 5.08)
+				(name "CC2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 -5.08 180)
+				(length 5.08)
+				(name "D+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 0 180)
+				(length 5.08)
+				(name "D-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 -15.24 180)
+				(length 5.08)
+				(name "SBU2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 15.24 180)
+				(length 5.08)
+				(hide yes)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -22.86 90)
+				(length 5.08)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -22.86 90)
+				(length 5.08)
+				(name "SHIELD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "SH"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Connector_Generic:Conn_01x01"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x01"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x01_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -1.27)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Connector_Generic:Conn_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Battery_Management:LTC4054ES5-4.2"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.842 6.604 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LTC4054ES5-4.2"
+			(at 1.524 6.604 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-5"
+			(at 0 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/405442xf.pdf"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Constant-current/constant-voltage linear charger for single cell lithium-ion batteries with 2.9V Trickle Charge, 4.5V to 6.5V VDD, -40 to +85 degree Celsius, TSOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Constant-current constant-voltage linear charger single cell lithium-ion battery"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TSOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LTC4054ES5-4.2_0_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "LTC4054ES5-4.2_1_1"
+			(pin open_collector line
+				(at -10.16 0 0)
+				(length 2.54)
+				(name "~{CHRG}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "BAT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 7.62 270)
+				(length 2.54)
+				(name "V_{CC}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "PROG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Transistor_FET:AO3401A"
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3401A"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 5.08 -1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+			(at 5.08 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "P-Channel MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(embedded_fonts no)
+	
+		(symbol "AO3401A_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.794 -0.508) (xy 2.921 -0.381) (xy 3.683 -0.381) (xy 3.81 -0.254)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AO3401A_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:+3V3"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+3V3_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+3V3_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:VBUS"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "VBUS_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "VBUS_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	)
+	(text "1. USB-C, Li-Po Charger (150mA), Power Path & 3.3V LDO" (exclude_from_sim no) (at 20 20 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left)) (uuid "ec771551-8f73-4754-88e7-811c080137b2"))
+	(rectangle (start 18 24) (end 215 145) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "c0ec295a-a4e1-4922-bf17-05fa8816e0c2"))
+	(symbol (lib_id "Connector:USB_C_Receptacle_USB2.0_16P") (at 45.72 66.04 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "6b15eba5-f9e7-41ae-9329-bf65c5ab7194")
+		(property "Reference" "J1" (at 45.72 62.23 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "USB-C_16P" (at 45.72 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "J1") (unit 1))))
+	)
+	(wire (pts (xy 60.96 50.8) (xy 66.04 50.8)) (stroke (width 0) (type default)) (uuid "bb24c5a4-fd8f-4fd0-8eec-809ad4714a43"))
+	(wire (pts (xy 66.04 50.8) (xy 71.12 50.8)) (stroke (width 0) (type default)) (uuid "fff2f9be-9882-4688-800e-0b774adbee69"))
+	(junction (at 66.04 50.8) (diameter 0) (color 0 0 0 0) (uuid "f83bfcb4-f128-4e8d-9868-a246a9c15853"))
+	(wire (pts (xy 66.04 50.8) (xy 66.04 48.26)) (stroke (width 0) (type default)) (uuid "2a97b4d9-8066-41e2-bb46-f8ca3cf0c96b"))
+	(symbol (lib_id "power:VBUS") (at 71.12 50.8 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "0e07a0fd-77b4-4cf5-a445-b64ef9c1e5a4")
+		(property "Reference" "#PWR001" (at 71.12 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VBUS" (at 71.12 53.34 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 71.12 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 71.12 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR001") (unit 1))))
+	)
+	(symbol (lib_id "power:PWR_FLAG") (at 66.04 48.26 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "c3653a3a-9880-450d-9747-06814f1f301c")
+		(property "Reference" "#FLG002" (at 66.04 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 66.04 50.8 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 66.04 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 66.04 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#FLG002") (unit 1))))
+	)
+	(wire (pts (xy 60.96 55.88) (xy 68.58 55.88)) (stroke (width 0) (type default)) (uuid "adc4617e-99e5-4b57-8403-c5ebcccaa479"))
+	(symbol (lib_id "Device:R") (at 68.58 59.690000000000005 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "bc01eeab-492d-456c-8633-94f6842cb665")
+		(property "Reference" "R1" (at 68.58 55.88 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "5.1k" (at 68.58 63.5 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 68.58 59.690000000000005 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 68.58 59.690000000000005 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R1") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 68.58 63.5 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "cbb9276a-6899-472c-a5fb-2f64633df58a")
+		(property "Reference" "#PWR003" (at 68.58 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 68.58 66.04 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 68.58 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 68.58 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR003") (unit 1))))
+	)
+	(wire (pts (xy 60.96 58.42) (xy 76.2 58.42)) (stroke (width 0) (type default)) (uuid "788c44a0-7188-4f40-9f54-430e2bb147a6"))
+	(symbol (lib_id "Device:R") (at 76.2 62.230000000000004 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "83714453-5285-4ce0-9ca7-0fb94d566ad8")
+		(property "Reference" "R2" (at 76.2 58.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "5.1k" (at 76.2 66.04 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 76.2 62.230000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2 62.230000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R2") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 76.2 66.04 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "e456686b-c404-4106-8e53-dd64cd3f7109")
+		(property "Reference" "#PWR004" (at 76.2 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 76.2 68.58 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 76.2 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR004") (unit 1))))
+	)
+	(wire (pts (xy 60.96 63.5) (xy 66.04 63.5)) (stroke (width 0) (type default)) (uuid "42c1052d-dccf-41db-815b-3206b732f850"))
+	(wire (pts (xy 60.96 66.04) (xy 66.04 66.04)) (stroke (width 0) (type default)) (uuid "dc9eed79-fcbc-4a83-af83-fa058e308b53"))
+	(wire (pts (xy 66.04 63.5) (xy 66.04 66.04)) (stroke (width 0) (type default)) (uuid "3a9a4747-526d-43d1-b995-95cc196e58e0"))
+	(wire (pts (xy 60.96 68.58) (xy 66.04 68.58)) (stroke (width 0) (type default)) (uuid "23e93dc6-e319-4b1a-9ca1-1308af1aab73"))
+	(wire (pts (xy 60.96 71.12) (xy 66.04 71.12)) (stroke (width 0) (type default)) (uuid "77e552a2-61f5-4431-bbf3-7e0dd493be8b"))
+	(wire (pts (xy 66.04 68.58) (xy 66.04 71.12)) (stroke (width 0) (type default)) (uuid "80c3c011-8109-4452-aff2-f7edc4791384"))
+	(symbol (lib_id "Smart_Jump_Rope:USBLC6-2SC6") (at 76.2 66.04 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "7252cb48-929f-4ffa-9731-b4457cdb7d9d")
+		(property "Reference" "U6" (at 76.2 62.23 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "USBLC6-2SC6" (at 76.2 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 76.2 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "U6") (unit 1))))
+	)
+	(wire (pts (xy 66.04 66.04) (xy 71.12 66.04)) (stroke (width 0) (type default)) (uuid "655f65ad-0923-443f-8c18-0dadd065a0d3"))
+	(wire (pts (xy 66.04 68.58) (xy 71.12 68.58)) (stroke (width 0) (type default)) (uuid "425ff452-646f-4b8a-8035-ff21d668fa1c"))
+	(wire (pts (xy 81.28 66.04) (xy 86.36 66.04)) (stroke (width 0) (type default)) (uuid "ef3f106d-7dc4-4aee-84b9-e764a77dd8c3"))
+	(label "USB_D-" (at 86.36 66.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "57ff1786-451c-4c1e-87a8-8ae34dd84a28"))
+	(wire (pts (xy 81.28 68.58) (xy 86.36 68.58)) (stroke (width 0) (type default)) (uuid "134350eb-23ab-443d-aec0-0ffe2277f5b6"))
+	(label "USB_D+" (at 86.36 68.58 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ee391053-139f-4c77-a404-599326f666f3"))
+	(symbol (lib_id "power:VBUS") (at 76.2 60.96 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "c0778a40-82b0-4f83-9f52-df48c9a915e1")
+		(property "Reference" "#PWR005" (at 76.2 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VBUS" (at 76.2 63.5 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 76.2 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR005") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 76.2 73.66 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "f5c5a035-9398-4ff5-9d35-70c9540d0e51")
+		(property "Reference" "#PWR006" (at 76.2 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 76.2 76.2 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 76.2 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR006") (unit 1))))
+	)
+	(no_connect (at 60.96 78.74) (uuid "fb593208-16e4-4bb0-a7ca-8c3ba859b89f"))
+	(no_connect (at 60.96 81.28) (uuid "b3956033-ef0e-42a5-8ab1-8d1ed417e621"))
+	(symbol (lib_id "power:GND") (at 45.72 88.9 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "afdef555-5177-4e2a-9880-0ba514adfb5c")
+		(property "Reference" "#PWR007" (at 45.72 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 45.72 91.44 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 45.72 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 45.72 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR007") (unit 1))))
+	)
+	(wire (pts (xy 38.1 88.9) (xy 40.64 88.9)) (stroke (width 0) (type default)) (uuid "abe30e05-b4a8-49ef-acd9-1872e149a5e0"))
+	(wire (pts (xy 40.64 88.9) (xy 45.72 88.9)) (stroke (width 0) (type default)) (uuid "47ab9d33-0060-47ae-8ba7-eeb920a8ef1d"))
+	(junction (at 40.64 88.9) (diameter 0) (color 0 0 0 0) (uuid "3dd8a6e9-2454-4f92-b583-81dce3586dc7"))
+	(wire (pts (xy 40.64 88.9) (xy 40.64 91.44)) (stroke (width 0) (type default)) (uuid "a6daff8b-4b08-47d3-a8a1-c3dfec6e42f7"))
+	(symbol (lib_id "power:PWR_FLAG") (at 40.64 91.44000000000001 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "093c6625-a1b3-472d-80e0-090a33b9f963")
+		(property "Reference" "#FLG008" (at 40.64 91.44000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 40.64 93.98 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 40.64 91.44000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 40.64 91.44000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#FLG008") (unit 1))))
+	)
+	(symbol (lib_id "Battery_Management:LTC4054ES5-4.2") (at 111.76 55.88 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "1baeb088-2ab6-4f4f-aee8-11520e020515")
+		(property "Reference" "U1" (at 111.76 52.07 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "TP4054" (at 111.76 59.69 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 111.76 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 111.76 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "U1") (unit 1))))
+	)
+	(wire (pts (xy 111.76 48.26) (xy 111.76 43.18)) (stroke (width 0) (type default)) (uuid "c60f62bc-91dc-4377-aa66-6f335e40fcea"))
+	(symbol (lib_id "power:VBUS") (at 111.76 43.18 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "e5243a3f-8b1b-455c-a2a4-6b3370bb2102")
+		(property "Reference" "#PWR009" (at 111.76 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VBUS" (at 111.76 45.72 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 111.76 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 111.76 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR009") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 101.60000000000001 46.99 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "876ac282-23f5-49bb-a479-7896b8343bf1")
+		(property "Reference" "C1" (at 101.60000000000001 43.18 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1uF" (at 101.60000000000001 50.8 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 101.60000000000001 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 101.60000000000001 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C1") (unit 1))))
+	)
+	(wire (pts (xy 101.6 43.18) (xy 111.76 43.18)) (stroke (width 0) (type default)) (uuid "f008b5bb-e9ea-4822-af15-6770012363f7"))
+	(symbol (lib_id "power:GND") (at 101.6 50.8 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "146ac485-2d98-4f7e-a02c-0aafd8cb3fd9")
+		(property "Reference" "#PWR010" (at 101.6 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 101.6 53.34 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 101.6 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 101.6 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR010") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 111.76 66.04 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "61849db8-464c-4cf7-9409-695fe67f04ae")
+		(property "Reference" "#PWR011" (at 111.76 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 111.76 68.58 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 111.76 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 111.76 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR011") (unit 1))))
+	)
+	(wire (pts (xy 101.6 58.42) (xy 96.52 58.42)) (stroke (width 0) (type default)) (uuid "426c9655-e504-4643-b707-33eea96ab03f"))
+	(symbol (lib_id "Device:R") (at 96.52 62.230000000000004 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "3e335bfb-5f10-4dcb-bde4-a2a791944264")
+		(property "Reference" "R3" (at 96.52 58.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "6.8k" (at 96.52 66.04 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 96.52 62.230000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 96.52 62.230000000000004 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R3") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 96.52 66.04 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "70916987-0fa9-4068-a3c5-b14cbb1c6a74")
+		(property "Reference" "#PWR012" (at 96.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 96.52 68.58 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 96.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 96.52 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR012") (unit 1))))
+	)
+	(symbol (lib_id "Device:LED") (at 97.78999999999999 48.260000000000005 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "76021b20-40de-4f03-b62e-bf446ee29f90")
+		(property "Reference" "D1" (at 97.78999999999999 44.45 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "CHRG_LED" (at 97.78999999999999 52.07 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_0402_1005Metric" (at 97.78999999999999 48.260000000000005 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 97.78999999999999 48.260000000000005 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "D1") (unit 1))))
+	)
+	(wire (pts (xy 101.6 55.88) (xy 93.98 55.88)) (stroke (width 0) (type default)) (uuid "037b9bb5-34a8-4e5c-9825-eb8a22d10e57"))
+	(wire (pts (xy 93.98 55.88) (xy 93.98 48.26)) (stroke (width 0) (type default)) (uuid "a3065ebf-8b6c-407b-aa4f-335420f98d50"))
+	(symbol (lib_id "Device:R") (at 101.6 44.45 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "e114ea66-e97d-4019-8b9d-5700663202c4")
+		(property "Reference" "R4" (at 101.6 40.64 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1k" (at 101.6 48.26 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 101.6 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 101.6 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R4") (unit 1))))
+	)
+	(symbol (lib_id "power:VBUS") (at 101.6 40.64 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "ad02f49a-f3d7-4b8a-89dd-9d8c4c9e07ff")
+		(property "Reference" "#PWR013" (at 101.6 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VBUS" (at 101.6 43.18 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 101.6 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 101.6 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR013") (unit 1))))
+	)
+	(wire (pts (xy 121.92 55.88) (xy 127.0 55.88)) (stroke (width 0) (type default)) (uuid "6e706d0a-2c99-4b61-ab41-c167cbbb7db4"))
+	(label "VBAT" (at 127.0 55.88 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e1b8b936-846e-4004-a710-ff7ed8de8588"))
+	(symbol (lib_id "Device:C") (at 127.0 59.690000000000005 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "d0debd0b-5640-4a2f-85d7-b6e113ce50aa")
+		(property "Reference" "C2" (at 127.0 55.88 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "4.7uF" (at 127.0 63.5 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 127.0 59.690000000000005 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 127.0 59.690000000000005 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C2") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 127.0 63.5 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "d429befd-ca8b-4de6-9cfb-2e6836990815")
+		(property "Reference" "#PWR014" (at 127.0 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 127.0 66.04 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 127.0 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 127.0 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR014") (unit 1))))
+	)
+	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 147.32 55.88 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "f50f4b21-9b45-46d7-8891-416aa0c8c3f8")
+		(property "Reference" "J2" (at 147.32 52.07 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "BAT_PADS" (at 147.32 59.69 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Smart_Jump_Rope:BAT_Solder_Pads_1x02" (at 147.32 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 147.32 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "J2") (unit 1))))
+	)
+	(wire (pts (xy 142.24 55.88) (xy 137.16 55.88)) (stroke (width 0) (type default)) (uuid "80750c19-7ed9-4d45-b845-279b434af0fe"))
+	(label "VBAT" (at 137.16 55.88 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f68ba6d0-1553-41fa-8d95-f1e0c56ad74d"))
+	(symbol (lib_id "power:GND") (at 142.24 58.42 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "a1cde3fe-b3a7-49e9-8c14-34affcb51d1e")
+		(property "Reference" "#PWR015" (at 142.24 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 142.24 60.96 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 142.24 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 142.24 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR015") (unit 1))))
+	)
+	(symbol (lib_id "Smart_Jump_Rope:1N5819WS") (at 111.76 96.52 180) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "e5f7b7c2-e0af-47d5-b0a0-546f13e3ca9e")
+		(property "Reference" "D2" (at 111.76 92.71 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N5819WS" (at 111.76 100.33 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-323" (at 111.76 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 111.76 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "D2") (unit 1))))
+	)
+	(wire (pts (xy 102.87 96.52) (xy 107.95 96.52)) (stroke (width 0) (type default)) (uuid "4dc3d566-0a7f-4d3d-9d0c-636abc370865"))
+	(symbol (lib_id "power:VBUS") (at 102.87 96.52 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "f294df3e-0a50-42f8-bb43-733b0054c3d1")
+		(property "Reference" "#PWR016" (at 102.87 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VBUS" (at 102.87 99.06 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 102.87 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 102.87 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR016") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 102.87 100.33 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "455a2c04-ecdd-427a-b27e-25239f8a8a23")
+		(property "Reference" "R5" (at 102.87 96.52 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 102.87 104.14 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 102.87 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 102.87 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R5") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 102.87 104.14 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "71deacce-13d5-4bf5-b51a-2a2469708e37")
+		(property "Reference" "#PWR017" (at 102.87 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 102.87 106.68 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 102.87 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 102.87 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR017") (unit 1))))
+	)
+	(symbol (lib_id "Transistor_FET:AO3401A") (at 127.0 111.76 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "e492f7de-e93a-4f84-a70d-1ccb46553a16")
+		(property "Reference" "Q1" (at 127.0 107.95 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AO3401A" (at 127.0 115.57 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 127.0 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 127.0 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "Q1") (unit 1))))
+	)
+	(wire (pts (xy 121.92 111.76) (xy 102.87 111.76)) (stroke (width 0) (type default)) (uuid "3c6799ed-9b21-499c-9049-a1674f35b6e3"))
+	(wire (pts (xy 102.87 111.76) (xy 102.87 96.52)) (stroke (width 0) (type default)) (uuid "7c8b9e34-a2dc-4966-903d-b8e326324a1a"))
+	(wire (pts (xy 129.54 106.68) (xy 134.62 106.68)) (stroke (width 0) (type default)) (uuid "45872d7b-5887-4a47-8f3f-63476c791931"))
+	(label "VBAT" (at 134.62 106.68 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "80624dba-d4c6-4bef-98e7-dfc8bbaf19a5"))
+	(wire (pts (xy 115.57 96.52) (xy 137.16 96.52)) (stroke (width 0) (type default)) (uuid "98975ce6-5477-4681-8ccd-b6c087bf99eb"))
+	(wire (pts (xy 129.54 116.84) (xy 137.16 116.84)) (stroke (width 0) (type default)) (uuid "16c3bccd-f55b-4b59-af93-f866c0e8ad44"))
+	(wire (pts (xy 137.16 96.52) (xy 137.16 116.84)) (stroke (width 0) (type default)) (uuid "1f62f842-87f3-4e4b-a5e7-2e89039ad865"))
+	(label "VSYS" (at 137.16 96.52 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "12245d5b-febb-4a7a-bc6c-93269c3a3710"))
+	(symbol (lib_id "power:PWR_FLAG") (at 137.16 96.52 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "2fd8d8fa-33ec-4141-9095-c1212b6c30ce")
+		(property "Reference" "#FLG018" (at 137.16 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 137.16 99.06 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 137.16 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 137.16 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#FLG018") (unit 1))))
+	)
+	(symbol (lib_id "Smart_Jump_Rope:AP2112K-3.3") (at 177.8 101.6 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "379cd8dc-8e00-4606-a3a6-301a492a2d92")
+		(property "Reference" "U2" (at 177.8 97.79 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AP2112K-3.3" (at 177.8 105.41 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 177.8 101.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 177.8 101.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "U2") (unit 1))))
+	)
+	(wire (pts (xy 170.18 99.06) (xy 165.1 99.06)) (stroke (width 0) (type default)) (uuid "584f1478-d79f-457e-902e-172c5c332579"))
+	(wire (pts (xy 165.1 99.06) (xy 162.56 99.06)) (stroke (width 0) (type default)) (uuid "dc8eb50d-58da-4f11-b028-178344d190de"))
+	(junction (at 165.1 99.06) (diameter 0) (color 0 0 0 0) (uuid "d7260c48-c890-4741-bec0-38ed8f1391ce"))
+	(wire (pts (xy 170.18 101.6) (xy 162.56 101.6)) (stroke (width 0) (type default)) (uuid "8361ee23-a87d-4ba8-bd41-258c24dc1589"))
+	(wire (pts (xy 162.56 99.06) (xy 162.56 101.6)) (stroke (width 0) (type default)) (uuid "a125abe0-ff2b-47b1-a44b-7dedfd70d740"))
+	(label "VSYS" (at 162.56 99.06 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4743e488-de23-473b-9c65-07f0f55219d6"))
+	(symbol (lib_id "Device:C") (at 165.1 102.87 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "d613f00a-778b-4025-9ee0-427a53a30731")
+		(property "Reference" "C3" (at 165.1 99.06 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1uF" (at 165.1 106.68 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 165.1 102.87 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 165.1 102.87 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C3") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 165.1 106.68 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "38c998d7-dcb5-4fb0-a65c-07e756dfc59e")
+		(property "Reference" "#PWR019" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 165.1 109.22 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR019") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 177.8 109.22 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "09e03cd7-69fc-43a2-bbec-9858861ffcec")
+		(property "Reference" "#PWR020" (at 177.8 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 177.8 111.76 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 177.8 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR020") (unit 1))))
+	)
+	(no_connect (at 182.88 101.6) (uuid "c4cae52f-d521-4181-a027-50ce04e88f37"))
+	(wire (pts (xy 185.42 99.06) (xy 190.5 99.06)) (stroke (width 0) (type default)) (uuid "33988018-c23c-4af7-8ab2-e9afb84829ad"))
+	(wire (pts (xy 190.5 99.06) (xy 195.58 99.06)) (stroke (width 0) (type default)) (uuid "f0951140-34e2-4641-8bc5-00df69168e29"))
+	(junction (at 190.5 99.06) (diameter 0) (color 0 0 0 0) (uuid "a7f368d2-6cfd-4382-aace-05a3d1a86a90"))
+	(symbol (lib_id "power:+3V3") (at 195.57999999999998 99.06 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "08d45494-cba2-4c27-be7c-a87b8e7c9fd6")
+		(property "Reference" "#PWR021" (at 195.57999999999998 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 195.57999999999998 101.6 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 195.57999999999998 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 195.57999999999998 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR021") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 190.5 102.87 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "b3ba49ae-09e3-4182-89a0-41dc83c24297")
+		(property "Reference" "C4" (at 190.5 99.06 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10uF" (at 190.5 106.68 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 190.5 102.87 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 190.5 102.87 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C4") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 190.5 106.68 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "1ba1ce52-2a95-490b-a4b4-a884a5948938")
+		(property "Reference" "#PWR022" (at 190.5 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 190.5 109.22 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 190.5 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 190.5 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR022") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 187.96 50.8 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "a8bb149c-22c0-437f-ae62-4c5174ef2104")
+		(property "Reference" "R6" (at 187.96 46.99 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1M" (at 187.96 54.61 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 187.96 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R6") (unit 1))))
+	)
+	(label "VBAT" (at 187.96 46.99 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "36eb7e32-9cd1-47c6-b4a8-a204afd1f53a"))
+	(symbol (lib_id "Device:R") (at 187.96 60.959999999999994 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "755221fc-9deb-4f59-b025-72ee3c5ac1b9")
+		(property "Reference" "R7" (at 187.96 57.15 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1M" (at 187.96 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 187.96 60.959999999999994 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 187.96 60.959999999999994 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R7") (unit 1))))
+	)
+	(wire (pts (xy 187.96 54.61) (xy 187.96 55.88)) (stroke (width 0) (type default)) (uuid "2eb1379c-fb64-481b-8dea-ded5b7aa650f"))
+	(wire (pts (xy 187.96 55.88) (xy 187.96 57.15)) (stroke (width 0) (type default)) (uuid "e4809146-f68f-4cd0-9ce6-edd2c28f5532"))
+	(junction (at 187.96 55.88) (diameter 0) (color 0 0 0 0) (uuid "2c255b96-2bea-42a7-87ba-c2f28bdc4a55"))
+	(symbol (lib_id "Device:C") (at 198.12 60.959999999999994 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "da7c678e-4f2e-4850-9feb-c409d14d48bf")
+		(property "Reference" "C5" (at 198.12 57.15 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100nF" (at 198.12 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 198.12 60.959999999999994 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 198.12 60.959999999999994 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C5") (unit 1))))
+	)
+	(wire (pts (xy 187.96 55.88) (xy 198.12 55.88)) (stroke (width 0) (type default)) (uuid "abbd598a-62dc-48aa-b024-8c14d0ec1d5a"))
+	(wire (pts (xy 198.12 55.88) (xy 198.12 57.15)) (stroke (width 0) (type default)) (uuid "6bcb4a8e-abe7-4b69-8bec-cba796e9daac"))
+	(label "VBAT_ADC" (at 198.12 55.88 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "54048f34-86ee-4c61-a3bf-bbeb4f27dc93"))
+	(symbol (lib_id "power:GND") (at 187.96 64.77 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "0e30713a-3875-41f5-9563-031c6b557671")
+		(property "Reference" "#PWR023" (at 187.96 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 187.96 67.31 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 187.96 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 187.96 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR023") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 198.12 64.77 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "5bc236af-11bd-465b-9453-8204f776cd02")
+		(property "Reference" "#PWR024" (at 198.12 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 198.12 67.31 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 198.12 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 198.12 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR024") (unit 1))))
+	)
+	(text "2. MCU & RF (ESP32-C3-MINI-1)" (exclude_from_sim no) (at 230 20 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left)) (uuid "b54c6d68-3234-41dd-8154-92ae56ee043c"))
+	(rectangle (start 228 24) (end 395 145) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "0679c324-41ac-4f00-9d10-2a55ab5c02f9"))
+	(symbol (lib_id "Smart_Jump_Rope:ESP32-C3-MINI-1") (at 314.96 81.28 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "e5988c8d-ec3b-4671-b435-461f310e0c57")
+		(property "Reference" "U3" (at 314.96 77.47 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "ESP32-C3-MINI-1U" (at 314.96 85.09 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Smart_Jump_Rope:ESP32-C3-MINI-1U" (at 314.96 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 314.96 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "U3") (unit 1))))
+	)
+	(wire (pts (xy 294.64 66.04) (xy 284.48 66.04)) (stroke (width 0) (type default)) (uuid "5f7b6eac-af89-422a-85be-3dbe4760e42b"))
+	(symbol (lib_id "power:+3V3") (at 284.47999999999996 66.04 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "6cc9fa0a-048b-4a52-a668-9f4b4969e6cc")
+		(property "Reference" "#PWR025" (at 284.47999999999996 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 284.47999999999996 68.58 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 284.47999999999996 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 284.47999999999996 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR025") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 279.4 69.85000000000001 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "2ebf7b46-961c-4033-afd0-4b5e59846c82")
+		(property "Reference" "C6" (at 279.4 66.04 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10uF" (at 279.4 73.66 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 279.4 69.85000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 279.4 69.85000000000001 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C6") (unit 1))))
+	)
+	(wire (pts (xy 284.48 66.04) (xy 279.4 66.04)) (stroke (width 0) (type default)) (uuid "a8d39137-9f60-4b4b-860e-2563cb504a28"))
+	(symbol (lib_id "power:GND") (at 279.4 73.66 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "6539b25a-46ac-4203-a4de-46d81fc68adb")
+		(property "Reference" "#PWR026" (at 279.4 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 279.4 76.2 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 279.4 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 279.4 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR026") (unit 1))))
+	)
+	(wire (pts (xy 294.64 68.58) (xy 289.56 68.58)) (stroke (width 0) (type default)) (uuid "63dbaf7f-39c9-44c9-bf9e-6f6976d06488"))
+	(wire (pts (xy 289.56 68.58) (xy 284.48 68.58)) (stroke (width 0) (type default)) (uuid "9bd070e0-2c1b-4a4c-bbc1-08f1c8c980b4"))
+	(wire (pts (xy 284.48 68.58) (xy 269.24 68.58)) (stroke (width 0) (type default)) (uuid "3cee61a2-2dec-42b5-97db-61679875db1c"))
+	(junction (at 289.56 68.58) (diameter 0) (color 0 0 0 0) (uuid "cfc05cfc-6f5e-41ff-8cf2-41e68b7ab48e"))
+	(junction (at 284.48 68.58) (diameter 0) (color 0 0 0 0) (uuid "84c1e4bf-0fa6-4549-8f23-259d930b8667"))
+	(symbol (lib_id "Device:R") (at 284.47999999999996 64.77 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "aff7c84e-3b3e-43ee-a95b-3b19454bcb31")
+		(property "Reference" "R8" (at 284.47999999999996 60.96 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 284.47999999999996 68.58 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 284.47999999999996 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 284.47999999999996 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R8") (unit 1))))
+	)
+	(symbol (lib_id "power:+3V3") (at 284.48 60.96 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "25303450-afb6-4de9-a75b-f2e2d4b6a27b")
+		(property "Reference" "#PWR027" (at 284.48 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 284.48 63.5 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 284.48 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 284.48 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR027") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 289.56 72.39 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "8e47241b-dad4-43a4-9ee7-fb0775025c8c")
+		(property "Reference" "C7" (at 289.56 68.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1uF" (at 289.56 76.2 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 289.56 72.39 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 289.56 72.39 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C7") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 289.56 76.2 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "08cc6464-3623-46ed-9968-fcf963524282")
+		(property "Reference" "#PWR028" (at 289.56 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 289.56 78.74 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 289.56 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 289.56 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR028") (unit 1))))
+	)
+	(symbol (lib_id "Connector_Generic:Conn_01x01") (at 274.32 68.58 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "70dec14c-b6cb-461e-be12-45332b7b531c")
+		(property "Reference" "TP1" (at 274.32 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "RST_PAD" (at 274.32 72.39 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 274.32 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 274.32 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "TP1") (unit 1))))
+	)
+	(wire (pts (xy 294.64 71.12) (xy 284.48 71.12)) (stroke (width 0) (type default)) (uuid "1b3c1eff-e076-4658-9a75-3522a62506d6"))
+	(label "IMU_INT1" (at 284.48 71.12 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a323999a-e1f5-4ab9-937f-d99cc0024653"))
+	(wire (pts (xy 294.64 73.66) (xy 284.48 73.66)) (stroke (width 0) (type default)) (uuid "eae75937-f1ab-4dfd-9aba-0e159df549bf"))
+	(label "VBAT_ADC" (at 284.48 73.66 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0cb63046-1aed-4e96-a207-8549b811615f"))
+	(wire (pts (xy 294.64 76.2) (xy 284.48 76.2)) (stroke (width 0) (type default)) (uuid "4fae31c8-cdf8-4cc0-9e3c-1791847ae3f4"))
+	(label "RGB_PWR_EN_N" (at 284.48 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8d1a2913-06ca-4536-b88a-47ee370070bc"))
+	(wire (pts (xy 294.64 78.74) (xy 284.48 78.74)) (stroke (width 0) (type default)) (uuid "45ea8779-c44c-4718-88f5-729f4cc32554"))
+	(label "HALL_OUT" (at 284.48 78.74 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d94bfb38-1f0a-4f6f-8554-a5a7c7e96103"))
+	(wire (pts (xy 294.64 81.28) (xy 284.48 81.28)) (stroke (width 0) (type default)) (uuid "87feac78-c8e0-41ec-8f69-86b2e4c37c73"))
+	(label "IMU_MISO" (at 284.48 81.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1318fae1-a90e-4530-ae61-c2d23a9f7ecf"))
+	(wire (pts (xy 294.64 83.82) (xy 284.48 83.82)) (stroke (width 0) (type default)) (uuid "7e5f3664-bf32-465d-b50b-f6274d3ba412"))
+	(label "IMU_MOSI" (at 284.48 83.82 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "25e717f9-6794-40b2-b1a9-cfb5824f7a90"))
+	(wire (pts (xy 294.64 86.36) (xy 284.48 86.36)) (stroke (width 0) (type default)) (uuid "9a1db65d-0daf-4086-b9c5-59be817b5594"))
+	(label "IMU_SCLK" (at 284.48 86.36 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6a193258-e205-49d3-8ea8-20e4c80aa9b0"))
+	(wire (pts (xy 294.64 88.9) (xy 284.48 88.9)) (stroke (width 0) (type default)) (uuid "fb84bc15-68b6-416e-ab36-c6cfda4c8130"))
+	(label "LED_STATUS" (at 284.48 88.9 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7807c792-7b84-4ac1-ab2c-668a7051b93a"))
+	(wire (pts (xy 294.64 91.44) (xy 284.48 91.44)) (stroke (width 0) (type default)) (uuid "c581b4c4-ea69-434e-a92d-eef2b1f1f6dd"))
+	(label "STRAPPING_IO8" (at 284.48 91.44 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "de1ca5c7-6ee3-4565-baa7-135e4f6c7122"))
+	(wire (pts (xy 294.64 93.98) (xy 284.48 93.98)) (stroke (width 0) (type default)) (uuid "0402b65e-ba4b-4b89-8e1c-b2c55ef79bdf"))
+	(label "BOOT_PAD" (at 284.48 93.98 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "54d91a28-3b0c-428c-b8a6-d8bb803aa859"))
+	(wire (pts (xy 294.64 96.52) (xy 284.48 96.52)) (stroke (width 0) (type default)) (uuid "06b90fe9-ec92-455c-b809-bd9a798bf338"))
+	(label "IMU_CS" (at 284.48 96.52 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e1a62c83-808c-4f38-bf27-e23600591ab1"))
+	(symbol (lib_id "Device:R") (at 264.16 116.84 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "b9a0a636-384b-47e6-a0c2-286ede26fcd2")
+		(property "Reference" "R9" (at 264.16 113.03 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 264.16 120.65 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 264.16 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 264.16 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R9") (unit 1))))
+	)
+	(label "STRAPPING_IO8" (at 264.16 120.65 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f49dc598-f9f4-40fe-84c9-7bb1bab59d31"))
+	(symbol (lib_id "power:+3V3") (at 264.16 113.03 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "96a6134d-7b69-41c6-8487-eb5fc499c370")
+		(property "Reference" "#PWR029" (at 264.16 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 264.16 115.57 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 264.16 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 264.16 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR029") (unit 1))))
+	)
+	(symbol (lib_id "Connector_Generic:Conn_01x01") (at 254.0 127.0 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "f8d97470-99b9-468f-9c54-d97c1967b4b6")
+		(property "Reference" "TP2" (at 254.0 123.19 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "BOOT_PAD" (at 254.0 130.81 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 254.0 127.0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 254.0 127.0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "TP2") (unit 1))))
+	)
+	(label "BOOT_PAD" (at 248.92 127.0 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c688377b-0bf8-4362-8cfc-df0ef83afdd5"))
+	(symbol (lib_id "Switch:SW_Push") (at 254.0 137.16 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "6ec6aea3-75a3-4359-bf28-96c4b0694fab")
+		(property "Reference" "SW1" (at 254.0 133.35 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "BTN_MODE_RST" (at 254.0 140.97 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Button_Switch_SMD:SW_SPST_EVQP7A" (at 254.0 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 254.0 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "SW1") (unit 1))))
+	)
+	(label "BOOT_PAD" (at 248.92 137.16 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "58882117-e8bd-4260-91fd-962ba339a735"))
+	(symbol (lib_id "power:GND") (at 259.08 137.16 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "fcec7367-eb10-4d67-83b7-3c94758bd543")
+		(property "Reference" "#PWR030" (at 259.08 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 259.08 139.7 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 259.08 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 259.08 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR030") (unit 1))))
+	)
+	(wire (pts (xy 335.28 66.04) (xy 345.44 66.04)) (stroke (width 0) (type default)) (uuid "20569cf3-ab90-451e-a6cd-c796ac6a055a"))
+	(label "USB_D-" (at 345.44 66.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e56bdcae-a23a-46bd-bb4a-82923898d2b1"))
+	(wire (pts (xy 335.28 68.58) (xy 345.44 68.58)) (stroke (width 0) (type default)) (uuid "23f7c1d1-020c-4fd7-a1e7-c0506657bda1"))
+	(label "USB_D+" (at 345.44 68.58 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "253246b0-ad96-4861-a64e-4b916b6293b3"))
+	(no_connect (at 335.28 71.12) (uuid "03be8992-c9ce-42e4-bc40-cf456707d979"))
+	(wire (pts (xy 335.28 73.66) (xy 345.44 73.66)) (stroke (width 0) (type default)) (uuid "fcc8916a-5bf6-4d28-9ca4-ff7f81c6a400"))
+	(label "MOTOR_PWM" (at 345.44 73.66 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "58cf16d5-4b88-48ae-8e53-43481af92afb"))
+	(symbol (lib_id "power:GND") (at 314.96 106.68 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "81021a3b-8ca9-4460-ba72-e7b1df3e58eb")
+		(property "Reference" "#PWR031" (at 314.96 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 314.96 109.22 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 314.96 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 314.96 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR031") (unit 1))))
+	)
+	(text "3. 6-Axis IMU (ICM-42670-P, SPI + Wake-on-Motion)" (exclude_from_sim no) (at 20 155 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left)) (uuid "0046afad-1d5b-466a-b610-14351e0f1f6b"))
+	(rectangle (start 18 159) (end 215 265) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "84082c6e-d4df-4ffb-8c9d-83f98e314230"))
+	(symbol (lib_id "Smart_Jump_Rope:ICM-42670-P") (at 111.76 208.28 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "1fe76fdc-8230-4791-8c7e-7c17348d7715")
+		(property "Reference" "U4" (at 111.76 204.47 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "ICM-42670-P" (at 111.76 212.09 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y" (at 111.76 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 111.76 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "U4") (unit 1))))
+	)
+	(wire (pts (xy 96.52 200.66) (xy 86.36 200.66)) (stroke (width 0) (type default)) (uuid "b3144c29-fb6c-45d1-a1b6-35a2331f64fb"))
+	(wire (pts (xy 96.52 203.2) (xy 86.36 203.2)) (stroke (width 0) (type default)) (uuid "f6811773-1350-4332-b71b-35cd43c1b702"))
+	(wire (pts (xy 86.36 200.66) (xy 86.36 203.2)) (stroke (width 0) (type default)) (uuid "832747c9-94d8-4564-906b-f592299120cd"))
+	(symbol (lib_id "power:+3V3") (at 86.36 200.66 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "11cc03f1-0ac4-48cd-ae8c-928592915f34")
+		(property "Reference" "#PWR032" (at 86.36 200.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 86.36 203.2 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 200.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 86.36 200.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR032") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 78.74 204.47 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "26e9fc7e-4684-46a9-ad90-5cd396fe8a0a")
+		(property "Reference" "C8" (at 78.74 200.66 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "2.2uF" (at 78.74 208.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 78.74 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 78.74 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C8") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 71.12 204.47 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "577b3b73-3ce5-43b2-bce9-05b39d1477d5")
+		(property "Reference" "C9" (at 71.12 200.66 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100nF" (at 71.12 208.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 71.12 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 71.12 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C9") (unit 1))))
+	)
+	(wire (pts (xy 71.12 200.66) (xy 78.74 200.66)) (stroke (width 0) (type default)) (uuid "6f618c10-d086-4f1d-bb81-a3a46b25ae63"))
+	(wire (pts (xy 78.74 200.66) (xy 86.36 200.66)) (stroke (width 0) (type default)) (uuid "f169d11e-ff18-464e-8503-ed3476c1f9c0"))
+	(junction (at 78.74 200.66) (diameter 0) (color 0 0 0 0) (uuid "c9a4c497-ab6b-483b-8fc3-45b942414c6a"))
+	(symbol (lib_id "power:GND") (at 78.74 208.28 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "1ad6d28c-3bcf-49ec-8a72-347247808a64")
+		(property "Reference" "#PWR033" (at 78.74 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 78.74 210.82 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 78.74 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 78.74 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR033") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 71.12 208.28 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "108eda15-cfd2-445b-8496-ec02d23c9761")
+		(property "Reference" "#PWR034" (at 71.12 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 71.12 210.82 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 71.12 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 71.12 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR034") (unit 1))))
+	)
+	(wire (pts (xy 96.52 208.28) (xy 91.44 208.28)) (stroke (width 0) (type default)) (uuid "b464d855-cca4-4206-81d4-ceefa03ec90b"))
+	(wire (pts (xy 96.52 215.9) (xy 91.44 215.9)) (stroke (width 0) (type default)) (uuid "d35ac6d9-bc15-4763-957e-8db7e93baba2"))
+	(wire (pts (xy 91.44 208.28) (xy 91.44 215.9)) (stroke (width 0) (type default)) (uuid "cdc521e0-940c-4096-8f5b-1a467fecd621"))
+	(symbol (lib_id "power:GND") (at 91.44 215.9 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "44102775-274a-4bfe-baec-664c1622fff2")
+		(property "Reference" "#PWR035" (at 91.44 215.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 91.44 218.44 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 91.44 215.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 91.44 215.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR035") (unit 1))))
+	)
+	(wire (pts (xy 127.0 200.66) (xy 137.16 200.66)) (stroke (width 0) (type default)) (uuid "da48c24d-767b-4686-87b2-33d6a5c9ceb6"))
+	(label "IMU_CS" (at 137.16 200.66 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4aa4f608-4f4c-4028-80ee-3b5cc2e51209"))
+	(wire (pts (xy 127.0 203.2) (xy 137.16 203.2)) (stroke (width 0) (type default)) (uuid "528ac903-72cd-4b16-87d6-b32beb017876"))
+	(label "IMU_SCLK" (at 137.16 203.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cdd3dfce-0ef1-4e6e-99cb-5ed896bb3eb5"))
+	(wire (pts (xy 127.0 205.74) (xy 137.16 205.74)) (stroke (width 0) (type default)) (uuid "b300a333-c844-46aa-99ba-6374f815ac8d"))
+	(label "IMU_MOSI" (at 137.16 205.74 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6ddb700a-5ad2-4289-89fa-173f632b1190"))
+	(wire (pts (xy 127.0 208.28) (xy 137.16 208.28)) (stroke (width 0) (type default)) (uuid "89b080d0-e9d3-46f7-a702-9a0cc4c5d236"))
+	(label "IMU_MISO" (at 137.16 208.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "61e8b547-350f-4bcb-8347-642cbbba4523"))
+	(wire (pts (xy 127.0 213.36) (xy 137.16 213.36)) (stroke (width 0) (type default)) (uuid "1c7bd00e-f234-4e1f-b7f8-b072e2a942e2"))
+	(label "IMU_INT1" (at 137.16 213.36 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9353643a-0871-4096-b15b-d01738ef18f3"))
+	(no_connect (at 127.0 215.9) (uuid "365e4a03-4b8b-4586-b92b-17c6acf0281d"))
+	(text "4. Nano-Power Hall Sensor (DNP-able) & Status LED" (exclude_from_sim no) (at 230 155 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left)) (uuid "6a788d1c-66a5-4815-b068-2d3b332b29a6"))
+	(rectangle (start 228 159) (end 395 265) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "0f9c06b9-66c3-43c4-af30-05948e3f09dd"))
+	(symbol (lib_id "Smart_Jump_Rope:DRV5032FA") (at 279.4 193.04 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "9e4ba1ff-d46d-4dc3-9c0c-5fe10906354a")
+		(property "Reference" "U5" (at 279.4 189.23 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "DRV5032FA" (at 279.4 196.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 279.4 193.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 279.4 193.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "U5") (unit 1))))
+	)
+	(wire (pts (xy 266.7 190.5) (xy 261.62 190.5)) (stroke (width 0) (type default)) (uuid "6abb695c-9b8a-4749-a9e3-35a230cca603"))
+	(wire (pts (xy 261.62 190.5) (xy 256.54 190.5)) (stroke (width 0) (type default)) (uuid "5291a731-a093-409c-94cb-a1b5bf02b6f3"))
+	(junction (at 261.62 190.5) (diameter 0) (color 0 0 0 0) (uuid "20f4164b-12d6-4b3c-b4aa-3c90f9385ed7"))
+	(symbol (lib_id "power:+3V3") (at 256.53999999999996 190.5 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "fdb236a2-101e-492b-a850-a3febab6fab3")
+		(property "Reference" "#PWR036" (at 256.53999999999996 190.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 256.53999999999996 193.04 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 256.53999999999996 190.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 256.53999999999996 190.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR036") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 261.62 194.31 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "f59a2a6b-e29b-443e-8846-a4229caff01b")
+		(property "Reference" "C10" (at 261.62 190.5 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100nF" (at 261.62 198.12 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 261.62 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 261.62 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C10") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 261.62 198.12 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "6f0314c1-724f-4e8c-b834-4b69cec3c130")
+		(property "Reference" "#PWR037" (at 261.62 198.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 261.62 200.66 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 261.62 198.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 261.62 198.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR037") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 266.7 195.58 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "aef8f526-a60b-4ce0-a31a-674f8b217cfb")
+		(property "Reference" "#PWR038" (at 266.7 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 266.7 198.12 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 266.7 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 266.7 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR038") (unit 1))))
+	)
+	(wire (pts (xy 292.1 193.04) (xy 299.72 193.04)) (stroke (width 0) (type default)) (uuid "fafa7bb2-7274-4f64-b85d-bdbe4e33d792"))
+	(label "HALL_OUT" (at 299.72 193.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e48c0a48-25b3-4852-a6aa-0f76c4fb8748"))
+	(symbol (lib_id "Transistor_FET:AO3401A") (at 248.92 228.6 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "2b3868c6-7221-45d9-9d36-5d3ec809a027")
+		(property "Reference" "Q3" (at 248.92 224.79 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AO3401A" (at 248.92 232.41 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 248.92 228.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 248.92 228.6 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "Q3") (unit 1))))
+	)
+	(wire (pts (xy 243.84 228.6) (xy 238.76 228.6)) (stroke (width 0) (type default)) (uuid "97ef7868-fe23-4c37-a31e-bfa1d1d46b16"))
+	(label "RGB_PWR_EN_N" (at 238.76 228.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ed0e6d0c-641a-4d2e-bf87-7a2e0d5cfc09"))
+	(symbol (lib_id "Device:R") (at 238.76 224.79 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "19073997-a8a8-4f3c-8e0f-5e1690c65e06")
+		(property "Reference" "R12" (at 238.76 220.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 238.76 228.6 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 238.76 224.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 238.76 224.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R12") (unit 1))))
+	)
+	(symbol (lib_id "power:+3V3") (at 238.76 220.98 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "3cc25f5f-d966-4d98-9eaa-fd47140049d1")
+		(property "Reference" "#PWR039" (at 238.76 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 238.76 223.52 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 238.76 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR039") (unit 1))))
+	)
+	(symbol (lib_id "power:+3V3") (at 251.46 233.68 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "8339e796-58fd-466d-b2bf-a88a1d376cb0")
+		(property "Reference" "#PWR040" (at 251.46 233.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 251.46 236.22 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 251.46 233.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 251.46 233.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR040") (unit 1))))
+	)
+	(wire (pts (xy 251.46 223.52) (xy 256.54 223.52)) (stroke (width 0) (type default)) (uuid "baa45fc1-8a0a-43fa-a8b3-d97e073292de"))
+	(label "RGB_VDD" (at 256.54 223.52 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5906afb2-ea3e-4519-adc8-8dca596bb3d5"))
+	(symbol (lib_id "power:PWR_FLAG") (at 256.54 223.52 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "456a62a5-a677-4d3a-be93-20def2d396a1")
+		(property "Reference" "#FLG041" (at 256.54 223.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 256.54 226.06 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 256.54 223.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 256.54 223.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#FLG041") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 274.32 238.76 90) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "e47a760b-382a-46bf-a44f-3ab958ca3cde")
+		(property "Reference" "R10" (at 274.32 234.95 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "330" (at 274.32 242.57 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 274.32 238.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 274.32 238.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R10") (unit 1))))
+	)
+	(label "LED_STATUS" (at 270.51 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3b596b6b-83bc-4b89-aab8-106e3eab0a7f"))
+	(symbol (lib_id "LED:WS2812B-2020") (at 288.29 238.76 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "74c629ba-dc2e-4605-bcf0-54ae69d33925")
+		(property "Reference" "D3" (at 288.29 234.95 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WS2812B-2020" (at 288.29 242.57 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 288.29 238.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 288.29 238.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "D3") (unit 1))))
+	)
+	(wire (pts (xy 278.13 238.76) (xy 280.67 238.76)) (stroke (width 0) (type default)) (uuid "12eb4356-b810-49d5-a126-55e3f71b8b66"))
+	(no_connect (at 295.91 238.76) (uuid "4fc7e979-8793-47c1-8c1b-af805e2148ec"))
+	(symbol (lib_id "power:GND") (at 288.29 246.38 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "7d39883e-8889-4240-a692-b7013a0326c5")
+		(property "Reference" "#PWR042" (at 288.29 246.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 288.29 248.92 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 288.29 246.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 288.29 246.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR042") (unit 1))))
+	)
+	(wire (pts (xy 288.29 231.14) (xy 288.29 228.6)) (stroke (width 0) (type default)) (uuid "60366baf-b5f0-4b30-bd5e-0d3b02e441ec"))
+	(label "RGB_VDD" (at 288.29 228.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6874dd0e-7f81-4287-9aa5-f6958db770ec"))
+	(symbol (lib_id "Device:C") (at 283.21000000000004 232.41 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "d85d2cdb-c4bf-4b94-a963-2d28516eb1f6")
+		(property "Reference" "C11" (at 283.21000000000004 228.6 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100nF" (at 283.21000000000004 236.22 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 283.21000000000004 232.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 283.21000000000004 232.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "C11") (unit 1))))
+	)
+	(wire (pts (xy 283.21 228.6) (xy 288.29 228.6)) (stroke (width 0) (type default)) (uuid "25d04dc1-6b1b-4af7-b894-2e7a56b88e97"))
+	(symbol (lib_id "power:GND") (at 283.21 236.22 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "165406d9-792b-41b7-b6ce-e11c97b0554b")
+		(property "Reference" "#PWR043" (at 283.21 236.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 283.21 238.76 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 283.21 236.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 283.21 236.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR043") (unit 1))))
+	)
+	(symbol (lib_id "Smart_Jump_Rope:AO3400A") (at 335.28 198.12 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "b85f03e7-387b-45a1-95db-82a0a3756b1c")
+		(property "Reference" "Q2" (at 335.28 194.31 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AO3400A" (at 335.28 201.93 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 335.28 198.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 335.28 198.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "Q2") (unit 1))))
+	)
+	(wire (pts (xy 330.2 198.12) (xy 325.12 198.12)) (stroke (width 0) (type default)) (uuid "db80d286-af06-4a64-a441-713853b62107"))
+	(label "MOTOR_PWM" (at 325.12 198.12 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0ddb2ac8-4f86-45eb-8be6-11c49e094f20"))
+	(symbol (lib_id "Device:R") (at 325.12 201.93 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "4251b7c7-4b9a-4e1f-85ad-88edf9019e83")
+		(property "Reference" "R11" (at 325.12 198.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 325.12 205.74 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 325.12 201.93 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 325.12 201.93 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "R11") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 325.12 205.74 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "8380df22-057e-4151-801e-0bd8e921e73f")
+		(property "Reference" "#PWR044" (at 325.12 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 325.12 208.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 325.12 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 325.12 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR044") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 337.82 203.2 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "8204ce79-3331-402d-b84a-f6f3eeecd5b1")
+		(property "Reference" "#PWR045" (at 337.82 203.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 337.82 205.74 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 337.82 203.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 337.82 203.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR045") (unit 1))))
+	)
+	(symbol (lib_id "Smart_Jump_Rope:1N5819WS") (at 342.9 189.23 270) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "6e8af237-119a-4541-8323-0c0e92cc9cc7")
+		(property "Reference" "D4" (at 342.9 185.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1N5819WS" (at 342.9 193.04 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-323" (at 342.9 189.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 342.9 189.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "D4") (unit 1))))
+	)
+	(wire (pts (xy 337.82 193.04) (xy 342.9 193.04)) (stroke (width 0) (type default)) (uuid "d07550a6-20b2-451c-ba87-854f3a9696c3"))
+	(symbol (lib_id "power:+3V3") (at 342.9 182.88 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "ba21d606-8db5-4afb-b285-ada3c5161254")
+		(property "Reference" "#PWR046" (at 342.9 182.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 342.9 185.42 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 342.9 182.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 342.9 182.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "#PWR046") (unit 1))))
+	)
+	(wire (pts (xy 342.9 185.42) (xy 342.9 182.88)) (stroke (width 0) (type default)) (uuid "ef65e924-4cc0-422d-b545-239be7ab3313"))
+	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 355.59999999999997 189.23 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes)
+		(uuid "98634447-3bcb-4787-9bba-161c330b94d5")
+		(property "Reference" "J3" (at 355.59999999999997 185.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "MTR_PADS" (at 355.59999999999997 193.04 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Smart_Jump_Rope:BAT_Solder_Pads_1x02" (at 355.59999999999997 189.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 355.59999999999997 189.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(instances (project "Smart Jump Rope Design" (path "/5b5f420c-0a42-411a-959e-3f3ce3a4901c" (reference "J3") (unit 1))))
+	)
+	(wire (pts (xy 342.9 185.42) (xy 342.9 189.23)) (stroke (width 0) (type default)) (uuid "a5a7d533-f5bd-4aac-bcc0-9aab0620bab3"))
+	(wire (pts (xy 342.9 189.23) (xy 350.52 189.23)) (stroke (width 0) (type default)) (uuid "4b0c73b9-82cd-4526-9283-52c1cd848df2"))
+	(junction (at 342.9 185.42) (diameter 0) (color 0 0 0 0) (uuid "a83f9011-d653-4651-908c-fb1850c87727"))
+	(wire (pts (xy 342.9 193.04) (xy 342.9 191.77)) (stroke (width 0) (type default)) (uuid "b60ad04b-c865-4106-bba7-ce34a088a553"))
+	(wire (pts (xy 342.9 191.77) (xy 350.52 191.77)) (stroke (width 0) (type default)) (uuid "17003fc2-b082-43fa-93ea-18dee1e04612"))
+	(junction (at 342.9 193.04) (diameter 0) (color 0 0 0 0) (uuid "c3d46d6f-1c30-4c76-8649-6fd2149f93dc"))
+	(text "Note: Node vs Gateway mode selected via Firmware / NVS / BOOT btn" (exclude_from_sim no) (at 235 256 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left)) (uuid "fb3f4df9-8965-4e72-8f3a-2382ffffe2d0"))
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

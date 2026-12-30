@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Smart_Jump_Rope")(type "KiCad")(uri "${KIPRJMOD}/Smart_Jump_Rope.pretty")(options "")(descr "Smart Jump Rope custom footprints"))
+)

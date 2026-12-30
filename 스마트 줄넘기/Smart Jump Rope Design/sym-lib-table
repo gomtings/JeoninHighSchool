@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Smart_Jump_Rope")(type "KiCad")(uri "${KIPRJMOD}/Smart_Jump_Rope.kicad_sym")(options "")(descr "Smart Jump Rope custom symbols"))
+)
